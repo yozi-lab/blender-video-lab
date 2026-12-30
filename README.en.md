@@ -2,10 +2,11 @@
 <h1 align="center">Blender Video Lab</h1>
 <p align="center"><strong>Write a shot list. Render a film. Keep every frame editable.</strong></p>
 <p align="center">
-  <a href="https://github.com/zyz1994-9900/blender-video-lab-community/releases/download/v0.1.0-rc.2/Blender-Video-Lab.zip"><b>Download the starter kit</b></a>　·　
-  <a href="https://github.com/zyz1994-9900/blender-video-lab-community/releases/download/v0.1.0-rc.2/Orrery.mp4">Watch the 720p short</a>　·　
+  <a href="https://github.com/zyz1994-9900/blender-video-lab-community/releases/download/v0.1.0/Blender-Video-Lab.zip"><b>Download the starter kit</b></a>　·　
+  <a href="https://github.com/zyz1994-9900/blender-video-lab-community/releases/download/v0.1.0/Orrery.mp4">Watch the 720p short</a>　·　
   <a href="docs/README.md">Field guide (中文)</a>　·　
   <a href="docs/RD.md">Design notes (中文)</a>　·　
+  <a href="LICENSE">GPL-3.0-or-later</a>　·　
   <a href="README.md">简体中文</a>
 </p>
 
@@ -115,4 +116,4 @@ Edit the second shot's `camera` to `detail` before building or try [cinema](docs
 
 Run `python3 scripts/check.py` for unit tests or `python3 scripts/check.py --blender` to include real Blender processes, frame repair, profile checks and a simulated shared folder. The [optional Mac → Windows worker](docs/windows-worker.md) requires separate setup. Local user projects, assets, runs and machine configuration are ignored by Git. The CLI and most production reference pages use Chinese. The wizard and offline starter guide include English.
 
-**Private review · 0.1.0-rc.2**　[Distribution notes](NOTICE.md) · [Security](SECURITY.md)
+**Community edition · 0.1.0**　[GPL-3.0-or-later](LICENSE) ·　[Distribution notes](NOTICE.md) · [Security](SECURITY.md)

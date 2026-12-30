@@ -1,8 +1,16 @@
 # 发行说明 · Distribution notes
 
-这是供维护者审阅的私有候选版。是否公开、何时公开、使用什么许可证，留待维护者审核决定。仓库中没有为整个项目授予开源许可。
+## 项目许可 · Project license
 
-This is a private review build. Publication and project-wide licensing are pending maintainer review. This repository does not grant a project-wide open-source license.
+Copyright (C) 2026 Blender Video Lab contributors
+
+自 v0.1.0 起，除另有标注的第三方内容外，Blender Video Lab 社区版按 [GNU 通用公共许可证第 3 版或任何后续版本](LICENSE)（`GPL-3.0-or-later`）发布，涵盖控制器、Blender 脚本、Shot Desk 插件、文档及示例。允许商业使用。分发修改版时须遵守 GPL 的许可、变更标注和源码提供要求。软件按现状提供，不作担保。
+
+Starting with v0.1.0, Blender Video Lab is free software. You may redistribute it and/or modify it under the terms of the [GNU General Public License](LICENSE) as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. This covers the controller, Blender scripts, Shot Desk add-on, documentation and examples, except where separate terms are identified. The software is provided without warranty, including the implied warranties of merchantability and fitness for a particular purpose.
+
+仅使用本工具渲染自己的影片，不会让影片自动适用 GPL。使用第三方素材、模型或服务时，请另行核对授权。
+
+Using the tools to render your own film does not by itself put the film under the GPL. Check the separate terms for any assets, models or services you use.
 
 ## 包含的内容
 
@@ -21,6 +29,12 @@ This is a private review build. Publication and project-wide licensing are pendi
 
 The embedded upstream components keep their own licenses. The local Nano guide replaces the upstream invocation and cleanup example. The PBR tools and references are adapted to BVL's local workflow. The bundled sample renders were generated in Blender from the project scene and material settings.
 
+## 本机视频工作流 · Local video workflow
+
+本机视频适配器的节点和采样设计参考了 [blender-wan-6gb](https://github.com/arasarkan/blender-wan-6gb/tree/b9474829297f81677589228d6ad30ccd71d3ce5a)（Copyright (c) 2026 aras arkan）。[上游 MIT 许可及适配说明](docs/local-video.md#上游许可)。
+
+The local video adapter draws on the node and sampling design of blender-wan-6gb. Its [MIT notice](docs/local-video.md#上游许可) is included with the workflow guide.
+
 ## 外部组件
 
 | 组件 | 用途 | 获取方式 |
@@ -31,4 +45,4 @@ The embedded upstream components keep their own licenses. The local Nano guide r
 | [Python](https://www.python.org/) | 运行控制器与测试 | 使用系统或官方解释器 |
 | [示例素材来源](examples/studio/README.md) | 可选的模型、贴图与环境光 | 仅提供来源和配置。使用者自行获取、核对适用许可并登记 |
 
-外部组件分别遵循各自的许可和使用条款。项目与这些上游团队无隶属关系。云端、ComfyUI 和工作机适配均是可选功能。发布前应逐项核对代码来源、Blender 插件的分发条件、作品与第三方引用。
+外部组件分别遵循各自的许可和使用条款。项目与这些上游团队无隶属关系。云端、ComfyUI 和工作机适配均是可选功能。

@@ -1,6 +1,6 @@
 # 从分镜到可复验的短片
 
-**Blender Video Lab　 /　 研发设计与验收　 /　 0.1.0-rc.2**
+**Blender Video Lab　 /　 研发设计与验收　 /　 0.1.0**
 
 [运行指南](setup.md) · [制作手册](README.md) · [数据契约](architecture.md) · [源代码](../bvl/cli.py)
 

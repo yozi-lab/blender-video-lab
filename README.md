@@ -4,10 +4,11 @@
 <p align="center"><strong>从一页分镜，到一部可以逐帧修改的短片。</strong></p>
 
 <p align="center">
-  <a href="https://github.com/zyz1994-9900/blender-video-lab-community/releases/download/v0.1.0-rc.2/Blender-Video-Lab.zip"><b>下载体验包</b></a>　·　
-  <a href="https://github.com/zyz1994-9900/blender-video-lab-community/releases/download/v0.1.0-rc.2/Orrery.mp4">看 720p 样片</a>　·　
+  <a href="https://github.com/zyz1994-9900/blender-video-lab-community/releases/download/v0.1.0/Blender-Video-Lab.zip"><b>下载体验包</b></a>　·　
+  <a href="https://github.com/zyz1994-9900/blender-video-lab-community/releases/download/v0.1.0/Orrery.mp4">看 720p 样片</a>　·　
   <a href="docs/README.md">制作手册</a>　·　
   <a href="docs/RD.md">技术设计</a>　·　
+  <a href="LICENSE">GPL-3.0-or-later</a>　·　
   <a href="README.en.md">English</a>
 </p>
 
@@ -135,4 +136,4 @@ python3 scripts/check.py --blender
 
 第二条包括 Blender 实际建场、补帧、插件、模型导入、离线审片相关检查和本地模拟的工作机收发。详见[验证范围](docs/RD.md#验证范围)。
 
-**私有审阅版 · 0.1.0-rc.2**　[发行与第三方说明](NOTICE.md) · [安全边界](SECURITY.md)
+**社区版 · 0.1.0**　[GPL-3.0-or-later](LICENSE) ·　[发行与第三方说明](NOTICE.md) · [安全边界](SECURITY.md)

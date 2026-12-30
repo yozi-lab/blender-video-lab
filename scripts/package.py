@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 from bvl import material, pipeline, project, skills, tools
 from bvl.storage import child, copy_checked, digest, identifier, lock
 
-TOP = {'.gitattributes','.gitignore','README.md','README.en.md','SECURITY.md','NOTICE.md',
+TOP = {'.gitattributes','.gitignore','README.md','README.en.md','SECURITY.md','NOTICE.md','LICENSE',
        'AGENTS.md','CLAUDE.md','Start.command','Start.cmd','Start.html','scene.py',
        '.github/workflows/verify.yml', 'docs/materials.html'}
 MEDIA = {'docs/media/' + name for name in ('mark.svg','model.png','surface.png','light.png','orrery.png')}

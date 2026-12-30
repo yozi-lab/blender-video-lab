@@ -52,6 +52,16 @@ class Distribution(TestCase):
                         break
                 self.assertFalse(f.read(1))
 
+    def test_release_includes_project_and_third_party_licenses(self):
+        from scripts import package
+        from bvl import skills
+        self.assertTrue({'LICENSE', 'NOTICE.md'} <= package.TOP)
+        self.assertIn('Version 3, 29 June 2007', (ROOT/'LICENSE').read_text(encoding='utf-8'))
+        for guide in ('README.md', 'README.en.md', 'NOTICE.md', 'Start.html'):
+            self.assertIn('GPL-3.0-or-later', (ROOT/guide).read_text(encoding='utf-8'))
+        for entry in skills.catalog(ROOT)['skills']:
+            self.assertTrue(package.allowed(entry['license_file']))
+
     def test_archive_excludes_unreviewed_material(self):
         from scripts import package
         for good in ('AGENTS.md','docs/media/model.png','tests/test_setup.py','examples/cover/project.json'):
