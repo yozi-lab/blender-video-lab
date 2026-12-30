@@ -4,8 +4,8 @@
 <p align="center"><strong>从一页分镜，到一部可以逐帧修改的短片。</strong></p>
 
 <p align="center">
-  <a href="https://github.com/zyz1994-9900/blender-video-lab/releases/download/v0.1.0/Blender-Video-Lab.zip"><b>下载体验包</b></a>　·　
-  <a href="https://github.com/zyz1994-9900/blender-video-lab/releases/download/v0.1.0/Shiganshina-Dawn-Flight-1080p60.mp4">宣传片 · 1080p60</a>　·　
+  <a href="https://github.com/yozi-lab/blender-video-lab/releases/download/v0.1.0/Blender-Video-Lab.zip"><b>下载体验包</b></a>　·　
+  <a href="https://github.com/yozi-lab/blender-video-lab/releases/download/v0.1.0/Shiganshina-Dawn-Flight-1080p60.mp4">宣传片 · 1080p60</a>　·　
   <a href="docs/README.md">制作手册</a>　·　
   <a href="docs/RD.md">技术设计</a>　·　
   <a href="LICENSE">GPL-3.0-or-later</a>　·　
@@ -13,14 +13,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/zyz1994-9900/blender-video-lab/releases/download/v0.1.0/Shiganshina-Dawn-Flight-1080p60.mp4">
+  <a href="https://github.com/yozi-lab/blender-video-lab/releases/download/v0.1.0/Shiganshina-Dawn-Flight-1080p60.mp4">
     <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="https://github.com/zyz1994-9900/blender-video-lab/releases/download/v0.1.0/Shiganshina-Poster.jpg">
-      <img src="https://github.com/zyz1994-9900/blender-video-lab/releases/download/v0.1.0/Shiganshina-Preview.webp" width="100%" alt="希干希纳区的清晨。镜头贴着运河穿过木桥，掠过钟楼，拉升至城墙外。点击下载完整宣传片。">
+      <source media="(prefers-reduced-motion: reduce)" srcset="https://github.com/yozi-lab/blender-video-lab/releases/download/v0.1.0/Shiganshina-Poster.jpg">
+      <img src="https://github.com/yozi-lab/blender-video-lab/releases/download/v0.1.0/Shiganshina-Preview.webp" width="100%" alt="希干希纳区的清晨。镜头贴着运河穿过木桥，掠过钟楼，拉升至城墙外。点击下载完整宣传片。">
     </picture>
   </a>
 </p>
-<p align="center"><strong>希干希纳区 · 越过晨钟</strong>　 ·　 <a href="https://github.com/zyz1994-9900/blender-video-lab/releases/download/v0.1.0/Shiganshina-Dawn-Flight-1080p60.mp4">下载完整宣传片</a><br><sub>48.5 秒　 ·　 1080p60　 ·　 无声</sub></p>
+<p align="center"><strong>希干希纳区 · 越过晨钟</strong>　 ·　 <a href="https://github.com/yozi-lab/blender-video-lab/releases/download/v0.1.0/Shiganshina-Dawn-Flight-1080p60.mp4">下载完整宣传片</a><br><sub>48.5 秒　 ·　 1080p60　 ·　 无声</sub></p>
 
 运河边立起第一栋房子，街区逐渐成形，河水和红瓦染上晨光。12.5 秒后，镜头贴水穿桥，掠过铜钟，最后升至城墙外，俯瞰整座城。
 
@@ -32,7 +32,7 @@
 
 ## 用日心仪拍第一部短片
 
-[两秒样片](https://github.com/zyz1994-9900/blender-video-lab/releases/download/v0.1.0/Orrery.mp4) · [查看分镜](examples/showcase/project.json) · [复现日心仪封面](docs/RD.md#复现封面)
+[两秒样片](https://github.com/yozi-lab/blender-video-lab/releases/download/v0.1.0/Orrery.mp4) · [查看分镜](examples/showcase/project.json) · [复现日心仪封面](docs/RD.md#复现封面)
 
 下载上方的体验包，完整解压，打开 **`Start.html`**。在时间线上拖到第 21 帧，看看镜头怎样从发光的灯球切到整座仪器。页面内可复制本机启动命令或 AI 安装提示词。直接克隆源码时，页面显示日心仪静帧。
 

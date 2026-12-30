@@ -2,8 +2,8 @@
 <h1 align="center">Blender Video Lab</h1>
 <p align="center"><strong>Write a shot list. Render a film. Keep every frame editable.</strong></p>
 <p align="center">
-  <a href="https://github.com/zyz1994-9900/blender-video-lab/releases/download/v0.1.0/Blender-Video-Lab.zip"><b>Download the starter kit</b></a>　·　
-  <a href="https://github.com/zyz1994-9900/blender-video-lab/releases/download/v0.1.0/Shiganshina-Dawn-Flight-1080p60.mp4">Showreel · 1080p60</a>　·　
+  <a href="https://github.com/yozi-lab/blender-video-lab/releases/download/v0.1.0/Blender-Video-Lab.zip"><b>Download the starter kit</b></a>　·　
+  <a href="https://github.com/yozi-lab/blender-video-lab/releases/download/v0.1.0/Shiganshina-Dawn-Flight-1080p60.mp4">Showreel · 1080p60</a>　·　
   <a href="docs/README.md">Field guide (中文)</a>　·　
   <a href="docs/RD.md">Design notes (中文)</a>　·　
   <a href="LICENSE">GPL-3.0-or-later</a>　·　
@@ -11,14 +11,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/zyz1994-9900/blender-video-lab/releases/download/v0.1.0/Shiganshina-Dawn-Flight-1080p60.mp4">
+  <a href="https://github.com/yozi-lab/blender-video-lab/releases/download/v0.1.0/Shiganshina-Dawn-Flight-1080p60.mp4">
     <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="https://github.com/zyz1994-9900/blender-video-lab/releases/download/v0.1.0/Shiganshina-Poster.jpg">
-      <img src="https://github.com/zyz1994-9900/blender-video-lab/releases/download/v0.1.0/Shiganshina-Preview.webp" width="100%" alt="An FPV flight down the canal, under a timber bridge and past the bell tower of Shiganshina. Download the full film.">
+      <source media="(prefers-reduced-motion: reduce)" srcset="https://github.com/yozi-lab/blender-video-lab/releases/download/v0.1.0/Shiganshina-Poster.jpg">
+      <img src="https://github.com/yozi-lab/blender-video-lab/releases/download/v0.1.0/Shiganshina-Preview.webp" width="100%" alt="An FPV flight down the canal, under a timber bridge and past the bell tower of Shiganshina. Download the full film.">
     </picture>
   </a>
 </p>
-<p align="center"><strong>Shiganshina · Dawn Flight</strong>　 ·　 <a href="https://github.com/zyz1994-9900/blender-video-lab/releases/download/v0.1.0/Shiganshina-Dawn-Flight-1080p60.mp4">Download the full film</a><br><sub>48.5 s　 ·　 1080p60　 ·　 Silent</sub></p>
+<p align="center"><strong>Shiganshina · Dawn Flight</strong>　 ·　 <a href="https://github.com/yozi-lab/blender-video-lab/releases/download/v0.1.0/Shiganshina-Dawn-Flight-1080p60.mp4">Download the full film</a><br><sub>48.5 s　 ·　 1080p60　 ·　 Silent</sub></p>
 
 One house rises on the canal bank. A town takes shape around it, then the water, tiled roofs and morning light take on color. The flight begins 12.5 seconds in. The camera dives toward the canal, slips under a bridge, sweeps past the bell and climbs above the city walls.
 
@@ -30,7 +30,7 @@ Turn JSON shot lists into self-contained Blender scenes, inspect each compositio
 
 ## Start with the orrery
 
-[Two-second sample](https://github.com/zyz1994-9900/blender-video-lab/releases/download/v0.1.0/Orrery.mp4) · [Shot list](examples/showcase/project.json) · [Cover frame](examples/cover/project.json)
+[Two-second sample](https://github.com/yozi-lab/blender-video-lab/releases/download/v0.1.0/Orrery.mp4) · [Shot list](examples/showcase/project.json) · [Cover frame](examples/cover/project.json)
 
 Extract the **entire** starter kit to a writable local disk. On Windows, prefer a short path such as `C:\BVL`. Open **`Start.html`** for an interactive film guide, switch languages in the header and choose your operating system. The source checkout shows a still in place of the embedded movie.
 
