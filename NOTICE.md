@@ -12,6 +12,12 @@ Starting with v0.1.0, Blender Video Lab is free software. You may redistribute i
 
 Using the tools to render your own film does not by itself put the film under the GPL. Check the separate terms for any assets, models or services you use.
 
+## 宣传片 · Showreel
+
+《希干希纳区 · 越过晨钟》是以《进击的巨人》中的城镇为灵感制作的非官方致敬短片。影片、预览和海报仅用于作品展示，不在本仓库的软件许可范围内。相关原作权利归各自权利人所有。公开版无声，未附城市工程、参考素材或配乐。
+
+*Shiganshina · Dawn Flight* is an unofficial fan film inspired by the town in *Attack on Titan*. The film, preview and poster are presented for viewing and are outside the software license. Rights in the original work remain with their respective holders. This silent presentation excludes the city project, reference files and soundtrack.
+
 ## 包含的内容
 
 - Python 控制器、Blender 场景脚本、Shot Desk 面板、离线页面、测试与示例配置。
