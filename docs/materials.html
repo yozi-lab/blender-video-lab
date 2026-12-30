@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="media/mark.svg">
+<title>材质样本册 · Blender Video Lab</title>
+<style>
+:root{color-scheme:dark;--ink:#101b26;--text:#f5f3ed;--muted:#afc3ce;--line:#344854;--gold:#ffc68c;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--text);font:16px/1.55 "Avenir Next","Segoe UI","PingFang SC","Microsoft Yahei",sans-serif}
+h1,h2,figure,p{margin:0}button,input{font:inherit;cursor:pointer}button{background:none;border:0;color:inherit;padding:0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #99d2ee;outline-offset:4px}
+a{color:inherit;text-decoration:none}a:hover,button:hover{color:var(--gold)}
+.wrap{margin:auto;width:min(92%,1390px)}
+header,nav,header a,.row,figcaption,.options,.top,.action{display:flex;align-items:center;gap:16px}
+header,.row,figcaption,.top{justify-content:space-between}
+header{border-bottom:1px solid var(--line);min-height:76px}
+header a{font-weight:650;gap:10px;letter-spacing:-.3px;font-size:19px}header img{width:42px}nav a{font-size:14px;font-weight:500;color:var(--muted)}
+#lang{border:1px solid var(--line);border-radius:6px;min-width:50px;padding:5px;font:14px var(--mono)}
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,4vw,70px);padding:clamp(30px,4vw,64px) 0 30px}
+small,.cap,output,footer,.action code{font:13px/1.6 var(--mono);letter-spacing:.02em}
+small,.cap{color:var(--muted)}.cap{letter-spacing:.15em;color:var(--gold)}
+h1{font-size:clamp(30px,3vw,46px);line-height:1.18;letter-spacing:-.03em;font-weight:580}
+.top{align-items:end;margin:9px 0 24px}h2{font-size:clamp(21px,2vw,31px);font-weight:530}
+#plate{position:relative;isolation:isolate;aspect-ratio:4/3;overflow:hidden;background:#263542;border-radius:11px;--pos:52%}
+#plate img{position:absolute;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#split{position:absolute;inset:0 auto 0 var(--pos);width:1px;background:#fff9;pointer-events:none}
+#split:after{content:"‹  ›";white-space:pre;position:absolute;top:50%;transform:translate(-50%,-50%);color:var(--ink);font:bold 21px/36px system-ui;background:var(--gold);width:36px;height:36px;border-radius:50%;text-align:center;box-shadow:0 1px 14px #1125}
+#slider{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+#plate:focus-within{outline:3px solid #99d2ee;outline-offset:5px}
+figcaption{padding:17px 0;flex-wrap:wrap;gap:10px}.options{gap:5px}
+.options button{padding:6px 12px;border:1px solid var(--line);border-radius:5px;font-size:14px}
+.options button[aria-pressed=true]{background:#314454;color:var(--text);border-color:#96b8c9}
+output{color:var(--gold);font-size:12px}
+#hint{color:var(--muted);font-size:14px;max-width:60ch}
+#tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px 9px;margin:17px 0 25px}
+#tiles button{border-radius:7px;text-align:center;background:#1b2b39;border:2px solid transparent;overflow:hidden}
+#tiles button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#tiles img{width:100%;height:auto;aspect-ratio:4/3;display:block}
+#tiles span{display:block;font-size:13px;line-height:1.4;margin:5px 1px;overflow-wrap:anywhere}
+#tiles button:hover img{filter:brightness(1.1)}
+#active{color:var(--text);font-weight:580}
+#parameters{color:var(--muted);margin-top:2px;font-size:14px}
+#command{font-size:14px;line-height:1.7;overflow-wrap:anywhere;letter-spacing:0}
+.action{color:#e7f6fa;margin:17px 0 12px;padding:16px;border-radius:7px;background:#203442;justify-content:space-between;gap:12px}
+#copy{flex:none;font-weight:630;border-radius:5px;color:var(--ink);background:var(--gold);padding:9px 16px;font-size:14px}
+#copy:hover{background:#ffdaaf}#details{font-size:14px;color:var(--muted)}#details a{text-decoration:underline;text-underline-offset:3px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px 0 32px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:1120px){#tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}main{align-items:start}}
+@media(max-width:880px){.wrap{width:min(91%,650px)}main{grid-template-columns:1fr;gap:25px}#tiles{grid-template-columns:repeat(6,minmax(0,1fr))}header{min-height:65px}.top{margin-bottom:14px}}
+@media(max-width:540px){#tiles{grid-template-columns:repeat(4,minmax(0,1fr))}header img{width:35px}header a{font-size:16px}nav a{display:none}.top small{font-size:11px}.cap{font-size:11px}.action{align-items:start;flex-direction:column}.options button{padding:6px 11px}small{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="../Start.html"><img src="media/mark.svg" alt="">Blender Video Lab</a><nav><a href="../Start.html" data-i="back">返回入门页</a><button id="lang" type="button" aria-label="Switch language">EN</button></nav></header>
+<main>
+<section>
+<div class="cap">MATERIAL STUDIES　 /　 CYCLES</div>
+<div class="top"><h1 data-i="title">材质样本册</h1><small>720 × 540　/　CPU</small></div>
+<figure>
+<div id="plate">
+<img id="after" src="media/materials/paint-grazing.jpg" alt="Grazing">
+<img id="before" src="media/materials/paint-neutral.jpg" alt="Neutral">
+<div id="split" aria-hidden="true"></div><input id="slider" type="range" min="0" max="100" value="52" aria-label="Neutral light coverage">
+</div>
+<figcaption><div class="options"><button data-pos="100" data-i="neutral">中性光</button><button data-pos="50" data-i="compare">对照</button><button data-pos="0" data-i="grazing">掠射光</button></div><output id="value"></output></figcaption>
+</figure>
+<p id="hint" data-i="hint">拖动分界线，左边为中性棚灯，右边为掠射条灯。留意高光宽度、凹槽和边缘。相机与模型保持不变。</p>
+</section>
+<section>
+<div class="row"><h2 data-i="choose">选择材质</h2><small id="counter"></small></div>
+<div id="tiles" role="group" aria-label="Presets"></div>
+<div class="row"><h2 id="active"></h2><small id="recipe"></small></div>
+<p id="parameters"></p>
+<div class="action"><code id="command"></code><button type="button" id="copy" data-i="copy">复制命令</button></div>
+<p id="details"><span data-i="how">在解压目录运行，输出可编辑的材质工程和原尺寸 PNG。重复试验请换名称。</span> <a href="materials.md" data-i="help">贴图与用法</a></p>
+<noscript><a href="materials.md">查看命令 / Material guide</a></noscript>
+</section>
+</main>
+<footer><span>BLENDER VIDEO LAB　 /　 PBR</span><span data-i="foot">18 种预设 · 36 张实渲 · 本地浏览</span></footer>
+</div>
+<script>
+const data=[
+ ['brass','黄铜','--roughness 0.26'],['gold','黄金'],['silver','白银'],['copper','铜'],['iron','铁'],['chrome','铬'],
+ ['aluminum','铝'],['titanium','钛'],['paint','磨损漆面','--color 0.05 0.38 0.42 --wear 0.42 --grime 0.17'],
+ ['ceramic','陶瓷'],['glass','玻璃'],['water','水'],
+ ['plastic','塑料'],['rubber','橡胶','--dust 0.16'],['wood','木材'],['concrete','混凝土'],['fabric','织物'],['skin','皮肤']
+];
+const messages={
+ zh:{back:'返回入门页',title:'材质样本册',neutral:'中性光',grazing:'掠射光',compare:'对照',hint:'拖动分界线，左边为中性棚灯，右边为掠射条灯。留意高光宽度、凹槽和边缘。相机与模型保持不变。',choose:'选择材质',copy:'复制命令',copied:'已复制',select:'已选中，请手动复制',how:'在解压目录运行，输出可编辑的材质工程和原尺寸 PNG。重复试验请换名称。',help:'贴图与用法',foot:'18 种预设 · 36 张实渲 · 本地浏览',preset:'预设起点，未叠加扫描纹理。',paint:'底漆上叠加边缘磨损和沟槽积垢。',brass:'粗糙度 0.26，观察反射中的灯带。',rubber:'顶部轻微积灰，比较暗部反光。'},
+ en:{back:'Back to start',title:'Material studies',neutral:'Neutral',grazing:'Grazing',compare:'Compare',hint:'Slide to compare soft neutral light on the left with a grazing strip on the right. Check the highlights, grooves and edges. The camera and mesh stay fixed.',choose:'Choose a finish',copy:'Copy',copied:'Copied',select:'Selected. Copy manually.',how:'Run in the extracted folder for an editable asset and two PNGs. Use a new study name for each trial.',help:'Texture guide',foot:'18 presets · 36 renders · Offline',preset:'Shader starting point without scanned textures.',paint:'Chipped paint with grime in the grooves.',brass:'Roughness 0.26. Inspect the strip reflection.',rubber:'A light dust layer on a dark rubber base.'}
+};
+const $=id=>document.getElementById(id);
+let lang=navigator.language.startsWith('zh')?'zh':'en',current=8,reset;
+const title=(row)=>lang==='zh'?row[1]:row[0][0].toUpperCase()+row[0].slice(1);
+const src=(key,light)=>'media/materials/'+key+'-'+light+'.jpg';
+for (const [i,row] of data.entries()){
+ const button=document.createElement('button'),thumb=document.createElement('img'),label=document.createElement('span');
+ thumb.alt='';thumb.src=src(row[0],'neutral');button.append(thumb,label);button.type='button';
+ button.onclick=()=>{current=i;display()};$('tiles').append(button);
+}
+function wipe(){
+ const x=Number($('slider').value);
+ $('plate').style.setProperty('--pos',x+'%');
+ $('split').hidden=x===100||x===0;
+ $('value').textContent=x+'%  /  '+(100-x)+'%';
+ $('slider').setAttribute('aria-valuetext',messages[lang].neutral+' '+x+'%');
+ document.querySelectorAll('[data-pos]').forEach(button=>button.setAttribute('aria-pressed',String(x===Number(button.dataset.pos)||(button.dataset.pos==='50'&&x>0&&x<100))));
+}
+function display(){
+ const row=data[current], key=row[0], t=messages[lang], python=/win/i.test(navigator.platform)?'py -3':'python3';
+ document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t[e.dataset.i]);
+ $('lang').textContent=lang==='zh'?'EN':'中文';
+ [...$('tiles').children].forEach((button,i)=>{
+    button.setAttribute('aria-pressed',String(i===current));
+    button.lastElementChild.textContent=title(data[i]);
+ });
+ $('active').textContent=title(row);
+ $('counter').textContent=String(current+1).padStart(2,'0')+' / '+data.length;
+ $('recipe').textContent='BSDF   /   '+key.toUpperCase();
+ $('parameters').textContent=t[key]||t.preset;
+ $('before').src=src(key,'neutral');$('after').src=src(key,'grazing');
+ $('before').alt=title(row)+' · '+t.neutral;$('after').alt=title(row)+' · '+t.grazing;
+ $('command').textContent=python+' -m bvl material study-'+key+' --preset '+key+(row[2]?' '+row[2]:'');
+ wipe();
+}
+$('slider').oninput=wipe;
+document.querySelectorAll('[data-pos]').forEach(button=>button.onclick=()=>{$('slider').value=button.dataset.pos;wipe()});
+$('lang').onclick=()=>{lang=lang==='zh'?'en':'zh';display()};
+$('copy').onclick=async()=>{
+ const t=messages[lang], target=$('command');
+ try{await navigator.clipboard.writeText(target.textContent);$('copy').textContent=t.copied}
+ catch{const range=document.createRange();range.selectNodeContents(target);getSelection().removeAllRanges();getSelection().addRange(range);$('copy').textContent=t.select}
+ clearTimeout(reset);reset=setTimeout(()=>$('copy').textContent=messages[lang].copy,2200);
+};
+display();
+</script></body>
+</html>

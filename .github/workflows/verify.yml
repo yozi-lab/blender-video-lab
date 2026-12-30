@@ -37,6 +37,10 @@ jobs:
           python -m bvl setup --portable --addon shot-desk --apply
           python -m bvl studio --check
           python -m bvl doctor
+      - name: Check local skill discovery and camera planning
+        run: |
+          python -m bvl skills
+          python -m bvl flight example --trace examples/flight/north.json
       - name: Unit and native integration checks
         run: python scripts/check.py --blender
       - name: Build, render, decode and inspect the CPU demo

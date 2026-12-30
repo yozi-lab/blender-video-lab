@@ -12,19 +12,21 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from bvl import pipeline, project, tools
+from bvl import material, pipeline, project, skills, tools
 from bvl.storage import child, copy_checked, digest, identifier, lock
 
 TOP = {'.gitattributes','.gitignore','README.md','README.en.md','SECURITY.md','NOTICE.md',
        'AGENTS.md','CLAUDE.md','Start.command','Start.cmd','Start.html','scene.py',
-       '.github/workflows/verify.yml'}
+       '.github/workflows/verify.yml', 'docs/materials.html'}
 MEDIA = {'docs/media/' + name for name in ('mark.svg','model.png','surface.png','light.png','orrery.png')}
+MEDIA.update(f'docs/media/materials/{key}-{light}.jpg'
+             for key in material.PRESETS for light in ('neutral','grazing'))
 TYPES = {'docs': {'.md','.json'}, 'tests': {'.py'}, 'scripts': {'.py'}, 'addons': {'.py'},
          'bvl': {'.py','.html'}, 'examples': {'.py','.html','.json','.md'}}
 
 
 def allowed(name):
-    if name in TOP or name in MEDIA:
+    if name in TOP or name in MEDIA or name in skills.FILES:
         return True
     path = PurePosixPath(name)
     return (not path.is_absolute() and '\\' not in name and path.as_posix() == name
@@ -42,7 +44,7 @@ def embed(template, movie):
 def archive(target, movie):
     git = subprocess.check_output(['git','archive','--format=zip','HEAD'], cwd=ROOT)
     with ZipFile(BytesIO(git)) as source, ZipFile(target,'x') as dest:
-        if not (TOP | MEDIA).issubset(source.namelist()):
+        if not (TOP | MEDIA | skills.FILES).issubset(source.namelist()):
             raise ValueError('Incomplete release inputs')
         for member in source.infolist():
             if member.is_dir():
@@ -70,6 +72,7 @@ def main():
     args = parser.parse_args()
     if subprocess.check_output(['git','status','--porcelain','--untracked-files=no'],cwd=ROOT):
         raise ValueError('Commit the reviewed source before packaging')
+    skills.catalog(ROOT)
     tools.configure_path()
     run = child(ROOT,'runs',identifier(args.run,80))
     parent = child(ROOT,'dist')

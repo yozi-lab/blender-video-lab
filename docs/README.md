@@ -4,6 +4,13 @@
 
 **第一次来**　先运行 `python3 -m bvl demo`。下文的 `RUN` 指输出中的实际运行编号，`NAME` 用新的小写英文名称。Windows 把 `python3` 换成 `py -3`。
 
+## 随包的两套 AI Skill
+
+运行 `python3 -m bvl skills` 核对文件、许可和命令。AI 客户端没有自动识别时，打开根目录 `AGENTS.md`，直接读取对应的 `SKILL.md`。
+
+- [Nano Code2Video](../.agents/skills/nano-code2video/SKILL.md) · [七个案例与轨迹复核](nano-code2video.md)
+- [Blender PBR Materials](../.agents/skills/blender-pbr-materials/SKILL.md) · [试样与贴图](materials.md) · [双光位样本册](materials.html)
+
 ## 一条短片的制作路径
 
 | 想做什么 | 从哪里开始 | 可以看到什么 |

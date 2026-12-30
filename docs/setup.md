@@ -71,6 +71,12 @@ python3 -m bvl doctor
 
 macOS 的应用程序可执行文件通常是 `/Applications/Blender.app/Contents/MacOS/Blender`。如果是刚装的 WinGet 软件，重新打开终端再试。请只选择来源可信的程序。
 
+## 项目 Skill 是否已就绪
+
+使用 `python3 -m bvl skills` 检查当前目录的两套制作说明、配套脚本和原始许可。它只读本机文件。若缺少文件，请从官方项目 ZIP 完整解压，尤其不要遗漏隐藏目录 `.agents/`。新打开的项目会话可以按 `AGENTS.md` 的链接读取说明。自动识别和点名方式由当前 AI 客户端决定。不需要向全局技能目录写文件。
+
+[运镜 Skill](nano-code2video.md) 和 [材质 Skill](materials.md) 随项目提供。`setup --addon` 管理的是下面三款 Blender 会话插件。使用材质或轨迹命令时无需先装它们。
+
 ## 隔离插件
 
 | 参数 | 实际行为 | 适合 |

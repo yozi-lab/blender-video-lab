@@ -2,8 +2,8 @@
 <h1 align="center">Blender Video Lab</h1>
 <p align="center"><strong>Write a shot list. Render a film. Keep every frame editable.</strong></p>
 <p align="center">
-  <a href="https://github.com/zyz1994-9900/blender-video-lab-community/releases/download/v0.1.0-rc.1/Blender-Video-Lab.zip"><b>Download the starter kit</b></a>　·　
-  <a href="https://github.com/zyz1994-9900/blender-video-lab-community/releases/download/v0.1.0-rc.1/Orrery.mp4">Watch the 720p short</a>　·　
+  <a href="https://github.com/zyz1994-9900/blender-video-lab-community/releases/download/v0.1.0-rc.2/Blender-Video-Lab.zip"><b>Download the starter kit</b></a>　·　
+  <a href="https://github.com/zyz1994-9900/blender-video-lab-community/releases/download/v0.1.0-rc.2/Orrery.mp4">Watch the 720p short</a>　·　
   <a href="docs/README.md">Field guide (中文)</a>　·　
   <a href="docs/RD.md">Design notes (中文)</a>　·　
   <a href="README.md">简体中文</a>
@@ -65,6 +65,23 @@ python3 -m bvl studio --run RUN --shot orbit
 python3 -m bvl review RUN --name first-review
 ```
 
+## Two project skills
+
+| Brass · neutral | Worn paint · grazing | Glass · neutral |
+| :---: | :---: | :---: |
+| ![Brass](docs/media/materials/brass-neutral.jpg) | ![Worn paint](docs/media/materials/paint-grazing.jpg) | ![Glass](docs/media/materials/glass-neutral.jpg) |
+
+- [Blender PBR Materials](.agents/skills/blender-pbr-materials/SKILL.md) builds an editable Blender material from one of 18 presets or a registered texture set. Open `docs/materials.html` locally to compare 36 real renders. Drag the divider to inspect the surface and copy the matching command.
+- [Nano Code2Video](.agents/skills/nano-code2video/SKILL.md) guides shot planning and camera comparisons. Inspect the sample banking peaks without any assets. A rendered flight needs your own approved scene and review records.
+
+```sh
+python3 -m bvl skills
+python3 -m bvl material brass-test --preset brass --roughness 0.26
+python3 -m bvl flight example --trace examples/flight/north.json
+```
+
+The first command checks the bundled resources and licenses. The second renders two light setups in `runs/materials/brass-test/`. The third is a dry trajectory calculation. Keep `.agents/skills/` with the repository. If your AI client cannot discover skills automatically, point it to [AGENTS.md](AGENTS.md).
+
 ## One camera, three checks
 
 | Geometry | Surfaces | Lighting |
@@ -98,4 +115,4 @@ Edit the second shot's `camera` to `detail` before building or try [cinema](docs
 
 Run `python3 scripts/check.py` for unit tests or `python3 scripts/check.py --blender` to include real Blender processes, frame repair, profile checks and a simulated shared folder. The [optional Mac → Windows worker](docs/windows-worker.md) requires separate setup. Local user projects, assets, runs and machine configuration are ignored by Git. The CLI and most production reference pages use Chinese. The wizard and offline starter guide include English.
 
-**Private review · 0.1.0-rc.1**　[Distribution notes](NOTICE.md) · [Security](SECURITY.md)
+**Private review · 0.1.0-rc.2**　[Distribution notes](NOTICE.md) · [Security](SECURITY.md)

@@ -11,6 +11,13 @@ Use the user's language. Work from this folder. Default to one local machine and
 5. To test a first film, run `python3 -m bvl demo`. Read the returned `run` and run `python3 -m bvl verify RUN`. Check 24 frames, 512×288, 12 fps, 2 seconds and a matching SHA-256. Open the two shot previews if your client can view images. Return the local movie and storyboard paths, the device actually tested and any remaining issue. A listed GPU is only a candidate. For a requested GPU, use a separate `demo --device DEVICE`. Never mix existing CPU/GPU frames.
 6. If setup stops, explain the failed step, preserve the current run and fix only that dependency. Use `list` and `status RUN` before resuming. Do not claim an installation, remote transfer, review or approval on a plan alone.
 
+## Project skills
+
+Run `python3 -m bvl skills` to verify the bundled files and license receipts. Use these project-local instructions on relevant tasks. Clients without automatic discovery can read the linked file directly. Keep the extracted folder intact, including `.agents/`.
+
+- [nano-code2video](.agents/skills/nano-code2video/SKILL.md) for shot timing, previsualization, camera paths, roll and frame comparisons. Trajectory calculations do not constitute visual or clearance approval.
+- [blender-pbr-materials](.agents/skills/blender-pbr-materials/SKILL.md) for PBR maps, surface finishes, wear, decals and neutral versus grazing comparisons. Work on a study or new copy. Do not change the original artist's graph without permission.
+
 ## Making a film
 
 - Read [the production guide](docs/README.md) and the specific module for the request. Start with the intended shot, references and changes. When the user asks to choose concept art, wait for a choice before modeling. Label concept images and Blender renders separately.

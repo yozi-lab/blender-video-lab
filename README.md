@@ -4,8 +4,8 @@
 <p align="center"><strong>从一页分镜，到一部可以逐帧修改的短片。</strong></p>
 
 <p align="center">
-  <a href="https://github.com/zyz1994-9900/blender-video-lab-community/releases/download/v0.1.0-rc.1/Blender-Video-Lab.zip"><b>下载体验包</b></a>　·　
-  <a href="https://github.com/zyz1994-9900/blender-video-lab-community/releases/download/v0.1.0-rc.1/Orrery.mp4">看 720p 样片</a>　·　
+  <a href="https://github.com/zyz1994-9900/blender-video-lab-community/releases/download/v0.1.0-rc.2/Blender-Video-Lab.zip"><b>下载体验包</b></a>　·　
+  <a href="https://github.com/zyz1994-9900/blender-video-lab-community/releases/download/v0.1.0-rc.2/Orrery.mp4">看 720p 样片</a>　·　
   <a href="docs/README.md">制作手册</a>　·　
   <a href="docs/RD.md">技术设计</a>　·　
   <a href="README.en.md">English</a>
@@ -65,6 +65,24 @@ python3 -m bvl review RUN --name first-review
 
 </details>
 
+## 随包的两套 AI Skill
+
+| [黄铜 · 中性光](docs/media/materials/brass-neutral.jpg) | [磨损漆面 · 掠射光](docs/media/materials/paint-grazing.jpg) | [玻璃 · 中性光](docs/media/materials/glass-neutral.jpg) |
+| :---: | :---: | :---: |
+| ![黄铜](docs/media/materials/brass-neutral.jpg) | ![旧漆](docs/media/materials/paint-grazing.jpg) | ![玻璃](docs/media/materials/glass-neutral.jpg) |
+
+**[Blender PBR Materials](docs/materials.md)**　用 18 种预设或已登记的贴图制作可编辑材质。打开体验包里的 `docs/materials.html`，可以拖动分界线比较两种布光，再复制对应的试渲命令。
+
+**[Nano Code2Video](docs/nano-code2video.md)**　用分镜约束运镜、构图和时间。示例可以直接试算侧倾峰值，真正的飞行预演需要自己的场景和审图记录。
+
+```sh
+python3 -m bvl skills
+python3 -m bvl material brass-test --preset brass --roughness 0.26
+python3 -m bvl flight example --trace examples/flight/north.json
+```
+
+第一条核对随包资源和许可。第二条实际调用本机 Blender，输出到 `runs/materials/brass-test/`。第三条只计算航线。两套 Skill 随项目保存在 `.agents/skills/`。AI 助手未自动识别时，请它从 [AGENTS.md](AGENTS.md) 读取对应入口。
+
 ## 同一座日心仪，三次检查
 
 | 白模　/　Model | 材质　/　Surface | 灯光　/　Light |
@@ -117,4 +135,4 @@ python3 scripts/check.py --blender
 
 第二条包括 Blender 实际建场、补帧、插件、模型导入、离线审片相关检查和本地模拟的工作机收发。详见[验证范围](docs/RD.md#验证范围)。
 
-**私有审阅版 · 0.1.0-rc.1**　[发行与第三方说明](NOTICE.md) · [安全边界](SECURITY.md)
+**私有审阅版 · 0.1.0-rc.2**　[发行与第三方说明](NOTICE.md) · [安全边界](SECURITY.md)

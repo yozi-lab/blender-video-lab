@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender PBR Materials · Video Lab"
+  short_description: "Preview packed materials in two Blender light setups"
+  default_prompt: "Use $blender-pbr-materials to preview a worn painted finish under neutral and grazing light, then verify the packed asset."

@@ -10,6 +10,17 @@ This is a private review build. Publication and project-wide licensing are pendi
 - [日心仪封面](docs/media/orrery.png)来自随附的[分镜](examples/cover/project.json)和[机械模型](bvl/scenes/orrery.py)。发行 ZIP 的离线入门页还包含由[放映版分镜](examples/showcase/project.json)生成的两秒无声短片。仓库源码中的入门页使用静帧。
 - 不包含个人项目、素材库、软件安装包、模型权重、第三方程序或用户设备记录。
 
+## 随包 Skill 来源与变更
+
+以下上游组件各自保留许可证。项目整体的授权决定与第三方组件分开。
+
+| 来源与固定版本 | 保留的版权与许可 | 本版适配 |
+| --- | --- | --- |
+| [NVlabs/nanolize · Nano Code2Video](https://github.com/NVlabs/nanolize/tree/6d45b185aeb4d3417d129741882842042037fa01/nano-code2video/skill) | Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. [Apache-2.0](.agents/skills/nano-code2video/LICENSE) | 沿用原工程的项目级改写。重写 Blender 命令与分镜参考，接入本地运镜、三关与净空检查。未打包上游集群、清理脚本、影片和音频。 |
+| [EL4CTEO/blender-skills · Blender PBR Materials](https://github.com/EL4CTEO/blender-skills/tree/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-pbr-materials) | Copyright (c) 2026 EL4CTEO. [MIT](.agents/skills/blender-pbr-materials/LICENSE) | 保留预设、材质构建、表面层、贴花和参考资料。适配 Python 入口、颜色空间、节点初始化、保存保护和本机试样。移除未用的通用导入、清理与渲染辅助函数。 |
+
+The embedded upstream components keep their own licenses. The local Nano guide replaces the upstream invocation and cleanup example. The PBR tools and references are adapted to BVL's local workflow. The bundled sample renders were generated in Blender from the project scene and material settings.
+
 ## 外部组件
 
 | 组件 | 用途 | 获取方式 |

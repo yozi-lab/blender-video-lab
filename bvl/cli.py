@@ -19,8 +19,10 @@ STUDIO = ROOT/'examples/studio/project.json'
 def parser():
     cli = argparse.ArgumentParser(prog='python3 -m bvl', description='Blender Video Lab')
     commands = cli.add_subparsers(dest='action', required=True)
-    from . import setup
+    from . import setup, material
     setup.register(commands)
+    commands.add_parser('skills', help='核验随包 Skill、参考资料和许可，列出本地入口')
+    material.register(commands)
     demo = commands.add_parser('demo', help='生成两秒日心仪短片，仅使用本机')
     demo.add_argument('--device', choices=render.DEVICES, type=str.upper)
     assets.register_parser(commands)
@@ -202,7 +204,14 @@ def history(runs, key=None):
 def main(argv=None, *, configure=False):
     args = parser().parse_args(argv)
     action = args.action
-    if configure and action not in ('hardware', 'studio', 'list', 'init', 'plan', 'bundle'):
+    if action == 'skills':
+        from . import skills
+        return skills.catalog(ROOT)
+    if action == 'material':
+        from . import material
+        return material.command(ROOT, args)
+    if (configure and action not in ('hardware', 'studio', 'list', 'init', 'plan', 'bundle')
+            and not (action == 'flight' and args.trace)):
         tools.configure_path()
     if action in ('setup', 'hardware', 'studio', 'start'):
         from . import setup

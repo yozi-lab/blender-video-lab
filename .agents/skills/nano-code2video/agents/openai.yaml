@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nano Code2Video · Blender Video Lab"
+  short_description: "Plan shots and verify FPV camera motion in Blender"
+  default_prompt: "Use $nano-code2video to inspect the sample trajectory and locate the two peak roll frames before rendering."

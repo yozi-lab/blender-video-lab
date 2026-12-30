@@ -2,6 +2,14 @@
 
 用同一条航线评估转弯倾斜。相机从原相机的构图出发，朝向前方，先从原始角度平滑过渡，再以短前瞻跟随路径。A 不额外倾斜，B 叠加局部滚转。视角差异全部在 Blender 内逐帧生成。工程中的两段首尾相接，中间是一次硬切。
 
+## 先看轨迹，再决定检查帧
+
+```sh
+python3 -m bvl flight example --trace examples/flight/north.json
+```
+
+这一步只需要 Python。返回 `trajectory_only`、每段帧数和时长、正负侧倾峰值及两段的事件帧。示例每段 84 帧，第 22 帧和第 70 帧分别达到正负峰值。峰值的 `frame` 是段内帧号，`level_frame` 是第一段的全片帧号（不加侧倾），`banked_frame` 是第二段的全片帧号（施加侧倾）。示例里对应第 22 ↔ 106、70 ↔ 154 帧。另看 84 → 85 的硬切。没有读取原工程、渲染或测量碰撞。技术源头与适用范围见 [Nano 七个案例](nano-code2video.md)。
+
 ## 准备同一路径的 A/B 试验
 
 需要已通过三关的静态 study 和对应试帧。把[航线计划](../examples/flight/north.json)复制到 `projects/flight/`，换为实际 study、机位和障碍物。按[参考清单格式](critique.md)在同一目录准备 model.json、surface.json、light.json。每份写两段的起始帧及各自的参考图、检查点和测量范围。

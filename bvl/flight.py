@@ -62,6 +62,7 @@ def register(commands):
     parser = commands.add_parser('flight', help='从已验收的静态工程创建双版本飞行试镜或核对动态预演')
     parser.add_argument('name')
     mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--trace', type=Path, help='只计算正负侧倾峰值与建议帧，不需要已有工程')
     mode.add_argument('--plan', type=Path, help='创建新的航线工程')
     mode.add_argument('--preview', help='通过三关且绑定净空的试制名')
     mode.add_argument('--check', action='store_true', help='复核已生成预演和来源')
@@ -100,15 +101,30 @@ def build(runs, root, dest, p):
             if dest.exists():
                 raise FileExistsError(dest)
             work.rename(dest)
-    peak = max(range(len(rows)),key=lambda i:rows[i]['bank'])+1
-    trough = min(range(len(rows)),key=lambda i:rows[i]['bank'])+1
-    return dict(folder=str(dest), events=sorted({i+j for i in (1,peak,trough,len(rows))
-        for j in (0,len(rows))}), next='用 clearance.json 检查 scene.blend，在 look-study 登记净空与参考')
+    return dict(folder=str(dest), events=_events(rows)['events'],
+                next='用 clearance.json 检查 scene.blend，在 look-study 登记净空与参考')
+
+
+def _events(rows):
+    def extreme(fn):
+        i = fn(range(len(rows)), key=lambda i: rows[i]['bank'])
+        return dict(frame=i+1, level_frame=i+1, banked_frame=len(rows)+i+1,
+                    bank_deg=rows[i]['bank'])
+    high, low = extreme(max), extreme(min)
+    n = len(rows)
+    events = sorted({index + offset for index in (1, high['frame'], low['frame'], n)
+                     for offset in (0, n)})
+    return dict(positive=high, negative=low, events=events)
 
 
 def command(runs, args):
     root = child(runs,'flights').absolute()
     dest = child(root, identifier(args.name,64))
+    if args.trace:
+        plan = read_json(args.trace)
+        rows = track(plan)
+        return dict(state='trajectory_only', name=args.name, frames_per_take=len(rows),
+                    seconds_per_take=len(rows)/plan['fps'], fps=plan['fps'], **_events(rows))
     if args.plan:
         if dest.exists():
             raise FileExistsError(dest)

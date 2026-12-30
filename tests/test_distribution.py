@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 class Distribution(TestCase):
     def test_guides_link_to_checkout(self):
         guides = [*ROOT.glob('*.md'), *ROOT.glob('docs/*.md'),
-                  *(ROOT/'examples').rglob('*.md'), ROOT/'Start.html']
+                  *(ROOT/'examples').rglob('*.md'), *(ROOT/'.agents/skills').rglob('*.md'),
+                  ROOT/'Start.html', ROOT/'docs/materials.html']
         for guide in guides:
             body = guide.read_text(encoding='utf-8')
             links = re.findall(r'\]\(([^)\s]+)\)',body)
