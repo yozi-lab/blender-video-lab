@@ -10,6 +10,7 @@ import sys
 from . import portable
 
 ROOT = Path(__file__).resolve().parents[1]
+OLD_BLENDER = '请用 BLENDER_BIN 选择 Blender 5.2 LTS 或更高版本'
 
 
 def configure_path():
@@ -105,7 +106,7 @@ def inventory():
     try:
         info['blender'] = version()
         if tuple(map(int, info['blender'].split('.')[:2])) < (5, 2):
-            issues.append('请用 BLENDER_BIN 选择 Blender 5.2 LTS 或更高版本')
+            issues.append(OLD_BLENDER)
     except FileNotFoundError:
         if os.environ.get('BLENDER_BIN'):
             issues.append('BLENDER_BIN 无效，请检查路径或取消设置')

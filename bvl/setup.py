@@ -1,4 +1,5 @@
 """Single-machine onboarding. Only a fresh allow-listed plan can be executed."""
+import os
 import platform
 import shutil
 import subprocess
@@ -57,6 +58,12 @@ def install_plan(system, missing, available):
 def plan(addons, local_only=False):
     versions, missing, issues = tools.inventory()
     system = platform.system()
+    # Portable Blender lives next to the project. Never replace a system program
+    # or silently ignore a user-selected executable.
+    if (local_only and tools.OLD_BLENDER in issues and not os.environ.get('BLENDER_BIN')
+            and portable.package(system, platform.machine(), 'blender')):
+        issues.remove(tools.OLD_BLENDER)
+        missing.append('blender')
     remaining = set(missing)
     downloads = []
     for item in ('blender','ffmpeg'):
@@ -117,6 +124,13 @@ def start(root):
     from . import cli
     print('\n  BLENDER VIDEO LAB   /   LOCAL STUDIO\n')
     info = plan([])
+    local_only = False
+    if info['system'] in ('Linux', 'Windows') and not info['ready']:
+        candidate = plan([], True)
+        if candidate['downloads'] and not candidate['issues'] and not candidate['manual']:
+            local_only = True
+            info = candidate
+            print('  便携安装 · Local tools in .local/tools only')
     print('  ', info['system'], ' · ', '  /  '.join(f'{k} {v}' for k, v in info['tools'].items()
                                                  if k not in ('ffmpeg','ffprobe','libx264')))
     for name in ('ffmpeg','ffprobe'):
@@ -136,7 +150,7 @@ def start(root):
     if not _yes('按以上清单安装并保存硬件信息？ / Apply this plan and save locally?'):
         print('Cancelled · 未更改配置')
         return
-    report = apply(root, addons, approved=info)
+    report = apply(root, addons, local_only, approved=info)
     profile = report['hardware']
     print('  CPU', profile['cpu'], ' | RAM', profile['memory_gib'], 'GiB | Cycles',
           ', '.join(d['backend'] for d in profile['cycles']) or 'CPU')

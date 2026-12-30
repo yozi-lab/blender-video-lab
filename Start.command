@@ -11,8 +11,23 @@ case "${1:-}" in
 esac
 
 python_ready() {
-  command -v python3 >/dev/null 2>&1 &&
-    python3 -c 'import sys; sys.exit(sys.version_info < (3,9))' 2>/dev/null
+  interpreter=$(command -v python3 || :)
+  # On a fresh Mac, the Apple placeholder may launch a developer tools dialog.
+  if [ "$interpreter" = /usr/bin/python3 ] && [ "$(uname -s)" = Darwin ] &&
+     ! xcode-select -p >/dev/null 2>&1; then
+    interpreter=''
+  fi
+  for candidate in "$interpreter" \
+    /Applications/Blender.app/Contents/Resources/5.*/python/bin/python3.* \
+    "$HOME"/Applications/Blender.app/Contents/Resources/5.*/python/bin/python3.* \
+    /opt/blender/5.*/python/bin/python3.*; do
+    [ -x "$candidate" ] || continue
+    if "$candidate" -c 'import sys; sys.exit(sys.version_info < (3,9))' 2>/dev/null; then
+      interpreter=$candidate
+      return 0
+    fi
+  done
+  return 1
 }
 
 bootstrap_python() {
@@ -39,7 +54,7 @@ bootstrap_python() {
 
 main() {
   python_ready || bootstrap_python || return 1
-  python3 -X utf8 -m bvl "$mode"
+  "$interpreter" -X utf8 -m bvl "$mode"
 }
 
 main

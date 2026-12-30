@@ -1,4 +1,4 @@
-"""Local-first Blender controller. Every command produces one JSON result on stdout."""
+"""Local-first Blender controller. Non-interactive commands emit JSON on stdout."""
 import argparse
 import json
 from pathlib import Path
@@ -199,9 +199,11 @@ def history(runs, key=None):
     return sorted(items, key=lambda item: str(item['updated']), reverse=True)
 
 
-def main(argv=None):
+def main(argv=None, *, configure=False):
     args = parser().parse_args(argv)
     action = args.action
+    if configure and action not in ('hardware', 'studio', 'list', 'init', 'plan', 'bundle'):
+        tools.configure_path()
     if action in ('setup', 'hardware', 'studio', 'start'):
         from . import setup
         return setup.command(ROOT, args)
@@ -339,8 +341,7 @@ def entry():
             for stream in (sys.stdout, sys.stderr):
                 if hasattr(stream, 'reconfigure'):
                     stream.reconfigure(encoding='utf-8', errors='replace')
-        tools.configure_path()
-        result = main()
+        result = main(configure=True)
         if result is not None:
             print(json.dumps(result, ensure_ascii=False, indent=2))
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as error:

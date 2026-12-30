@@ -29,6 +29,12 @@ where py.exe >nul 2>nul && py -3 -c "import sys; sys.exit(sys.version_info < (3,
 if defined runner exit /b 0
 if exist "%LocalAppData%\Programs\Python\Python313\python.exe" set runner="%LocalAppData%\Programs\Python\Python313\python.exe"
 if defined runner exit /b 0
+for /d %%B in ("%ProgramFiles%\Blender Foundation\Blender 5.*") do (
+  for /d %%V in ("%%~fB\5.*") do (
+    if exist "%%~fV\python\bin\python.exe" set runner="%%~fV\python\bin\python.exe"
+  )
+)
+if defined runner exit /b 0
 where python.exe >nul 2>nul && python -c "import sys; sys.exit(sys.version_info < (3,9))" >nul 2>nul && set "runner=python"
 exit /b 0
 

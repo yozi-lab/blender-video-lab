@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "review": "pair-review",
+  "preview": "pair-preview",
+  "parent": "first-cut",
+  "post": "second-cut",
+  "assist": "control",
+  "films": [
+    {
+      "run": "replace-with-debut-run",
+      "focus": [
+        {
+          "frame": 10,
+          "box": [
+            128,
+            36,
+            256,
+            144
+          ],
+          "label": "近景尾帧的金属轮廓"
+        }
+      ]
+    },
+    {
+      "run": "replace-with-clockwork-run",
+      "focus": [
+        {
+          "frame": 21,
+          "box": [
+            356,
+            188,
+            192,
+            108
+          ],
+          "label": "行星仪第一帧的切点"
+        }
+      ]
+    }
+  ]
+}

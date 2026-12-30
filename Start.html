@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN" data-film="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; media-src 'self' file: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Blender Video Lab · Start</title>
+<style>
+:root{--ink:#122938;--ocean:#14384a;--paper:#eff4f5;--muted:#526977;--line:#c4d3d9;--gold:#ffc58e;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Avenir Next","Segoe UI","PingFang SC","Microsoft Yahei",sans-serif}
+button,input{font:inherit}a{color:inherit;text-underline-offset:4px}button{border:0;background:transparent;color:inherit;padding:0;cursor:pointer}
+button:hover,a:hover{opacity:.78}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #1598cd;outline-offset:4px}
+[hidden]{display:none!important}h1,h2,p,figure,ul{margin:0}button,a,input,summary{touch-action:manipulation}
+.wrap{width:min(1400px,90%);margin:auto}
+header,footer,nav,.row,.brand,.tools,.label,.tabs,.copy,.bar,.toggles,.issue{display:flex;align-items:center}
+header,footer,.row,.label,.tools{justify-content:space-between}
+header{min-height:76px;border-bottom:1px solid var(--line)}
+.brand{gap:12px;letter-spacing:-.6px;font-size:21px;font-weight:650}
+.logo{width:42px;height:42px}
+nav{gap:28px;font-size:14px}nav a{text-decoration:none}#language{padding:5px 10px;border:1px solid #9db1b9;border-radius:6px;font:600 13px var(--mono)}
+main{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(350px,.92fr);align-items:center;gap:clamp(34px,5vw,86px);padding:clamp(30px,4vw,62px) 0}
+figure{background:#0f1f2b;color:var(--paper);border-radius:15px;box-shadow:0 18px 52px #10263724;overflow:hidden}
+.label{padding:18px 23px;font:12px/1.4 var(--mono);color:#bdcfd6;letter-spacing:.05em}
+.label strong{font-weight:500;color:var(--gold);letter-spacing:.14em}
+.monitor{position:relative;isolation:isolate;aspect-ratio:16/9;background:#111e29;overflow:hidden}
+.monitor img,.monitor video{display:block;width:100%;height:100%;object-fit:cover}
+.monitor img{object-position:51% center}
+#play{position:absolute;inset:auto auto 18px 20px;display:grid;place-items:center;background:var(--gold);color:var(--ink);width:47px;height:47px;border-radius:50%;box-shadow:0 3px 14px #0615214d}
+#play svg{width:23px;height:23px;fill:currentColor}
+#play:hover{opacity:1;transform:scale(1.05)}
+.toggles{gap:12px}.toggles button{font:12px var(--mono);color:inherit}.toggles button[aria-pressed=true]{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+#transport{padding:22px 22px 0}.bar{gap:18px}
+.bar output{font:14px var(--mono);color:var(--gold);white-space:nowrap}
+.track{position:relative;width:100%;display:flex;align-items:center;height:27px;background:repeating-linear-gradient(90deg,#69808d 0 1px,transparent 1px calc(100% / 47)) center top / 100% 4px no-repeat}
+.track:before{content:"";height:19px;width:1px;position:absolute;top:4px;left:42.55%;background:#a6bdc9;pointer-events:none}
+input[type=range]{cursor:ew-resize;width:100%;accent-color:var(--gold);margin:0;z-index:1}
+figcaption{padding:18px 23px 22px}.worktitle{font-size:19px;letter-spacing:.02em}
+#metadata,.micro,.terminal code,footer small{font:12px/1.6 var(--mono)}
+#metadata{color:#b0c4cc}.hint{font-size:14px;margin-top:20px;color:var(--muted);max-width:62ch}
+.micro{color:#376579;letter-spacing:.16em;font-weight:600}
+h1{margin-top:13px;font-size:clamp(36px,3.7vw,57px);line-height:1.14;font-weight:650;letter-spacing:-.045em;text-wrap:balance}
+.lead{color:var(--muted);font-size:17px;line-height:1.7;margin-top:18px}
+.tabs{margin-top:31px;gap:28px;border-bottom:1px solid var(--line)}
+.tabs button{padding:9px 1px 12px;font-weight:550;color:var(--muted);border-bottom:3px solid transparent}
+.tabs [aria-pressed=true]{color:var(--ink);border-color:#147088}
+.instructions{margin:19px 0 13px;min-height:1.7em;font-size:15px}
+.terminal{background:#dce8ec;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:7px 8px 7px 16px;gap:10px}
+.terminal code{font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:500}
+.copy{gap:9px;border-radius:6px;justify-content:center;white-space:nowrap;padding:10px 14px;font-weight:600;color:white;background:var(--ocean);font-size:14px}
+.copy svg{height:17px;width:17px;fill:none;stroke:currentColor;stroke-width:1.6}
+details{border-bottom:1px solid var(--line);margin-top:11px;padding-bottom:4px}
+summary{cursor:pointer;padding:11px 0;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:'+';float:right;font-size:21px;font-weight:400;line-height:1.15}
+details[open] summary:after{content:'−'}details p{font-size:14px;color:var(--muted);line-height:1.72;margin:0 0 13px}
+#assistant .copy{margin-bottom:14px}#assistant{border-top:1px solid var(--line);margin-top:26px}
+#notice{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--ocean);color:white;padding:10px 20px;border-radius:9px;z-index:2;pointer-events:none}#notice:empty{display:none}
+footer{padding:24px 0;border-top:1px solid var(--line);gap:14px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+footer a{margin-right:19px}footer small{letter-spacing:.08em}
+@media(max-width:940px){main{grid-template-columns:1fr;gap:34px;padding-top:28px}.wrap{max-width:700px}header{min-height:72px}h1{font-size:42px}.instructions{min-height:auto}.tabs{margin-top:20px}.hint{margin-top:14px}#monitor-help{display:none}}
+@media(max-width:600px){nav a{display:none}nav{gap:10px}.brand{font-size:17px;gap:8px}.logo{width:34px;height:34px}.wrap{width:90%}h1{font-size:35px}.lead{font-size:16px;margin-top:13px}.label{padding:13px 15px;font-size:10px}.worktitle{font-size:15px}#metadata{font-size:10px}figcaption{padding:14px 15px}#transport{padding:13px 14px 0}.bar{gap:10px}.bar output{font-size:11px}#play{width:40px;height:40px;inset:auto auto 12px 13px}.terminal{padding-left:10px}.terminal code{font-size:13px}.copy{padding:10px 12px}footer a{font-size:13px;margin-right:12px}.tabs{justify-content:space-between;gap:10px}}
+@media(prefers-reduced-motion:reduce){#play:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><svg class="logo" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="#17394a" stroke-width="1.9"><circle cx="24" cy="24" r="17"/><ellipse cx="24" cy="24" rx="24" ry="8" transform="rotate(-34 24 24)"/><path d="M24 2v5m0 34v5"/></g><circle cx="24" cy="24" r="6" fill="#b86524"/><circle cx="39" cy="12" r="3.5" fill="#207587"/></svg>Blender Video Lab</div>
+<nav><a href="docs/setup.md" data-i="manual">安装指南</a><a href="docs/RD.md" data-i="design">技术设计</a><button type="button" id="language" aria-label="Switch language">EN</button></nav>
+</header>
+<main>
+<section aria-label="Orrery">
+<figure>
+<div class="label"><strong>ORRERY</strong><span class="toggles" id="shots" hidden><button data-frame="0" aria-pressed="true" data-i="close">特写</button><span>/</span><button data-frame="20" aria-pressed="false" data-i="wide">环绕</button></span><span id="still">CYCLES　/　F12</span></div>
+<div class="monitor">
+<a href="docs/media/orrery.png" id="poster"><img src="docs/media/orrery.png" alt="Brass orrery rendered in Blender"></a>
+<video playsinline muted loop preload="metadata" id="film" hidden aria-label="Orrery"></video>
+<button type="button" id="play" hidden aria-label="Play"><svg viewBox="0 0 24 24"><path id="symbol" d="M7 4L21 12L7 20Z"/></svg></button>
+</div>
+<div id="transport" hidden><div class="bar"><output id="time">00:00:00:00</output><div class="track"><input aria-label="Frame" id="scrub" type="range" min="0" max="47" step="1" value="0"></div></div></div>
+<figcaption class="row"><span class="worktitle" data-i="caption">日心仪 · 实渲样张</span><span id="metadata">1600 × 680　PNG</span></figcaption>
+</figure>
+<p id="monitor-help" class="hint" data-i="stillHelp">点击查看完整画幅。场景中的齿轮、矿石和灯球都由随附的 Blender 脚本生成。</p>
+</section>
+<section>
+<div class="micro">LOCAL STUDIO　 /　 FIRST RUN</div>
+<h1 data-i="headline">做出第一条短片</h1>
+<p class="lead" data-i="lead">用这台电脑生成一座机械日心仪。两个镜头，两秒钟，无需准备素材或注册模型服务。</p>
+<div class="tabs" role="group" aria-label="Operating system"><button data-os="win" aria-pressed="false">Windows</button><button data-os="mac" aria-pressed="true">macOS</button><button data-os="linux" aria-pressed="false">Linux</button></div>
+<p class="instructions" id="instructions">在解压后的目录打开终端，运行以下命令。你也可以双击 Start.command。</p>
+<div class="terminal"><code id="cmd">sh Start.command</code><button class="copy" type="button" data-copy="cmd"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="6" width="10" height="12" rx="2"/><path d="M13 6V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span data-i="copy">复制</span></button></div>
+<details id="assistant" open>
+<summary data-i="aiTitle">让 AI 帮我安装</summary>
+<p data-i="tip">用能执行终端命令的 AI 助手打开这个文件夹，把以下提示发给它。</p>
+<p id="prompt"></p>
+<button class="copy" type="button" data-copy="prompt" data-i="aiCopy">复制提示词</button>
+</details>
+<details>
+<summary data-i="privacy">会安装什么，记录什么？</summary>
+<p data-i="info">向导检查 Python、Blender、FFmpeg 和 ffprobe。你可以选择在独立会话启用 Shot Desk。确认后才安装，硬件摘要只写入 .local/hardware.json。没有遥测。AI 客户端可能将终端内容发送给其服务商。</p>
+</details>
+<details>
+<summary data-i="next">在哪里看成片？</summary>
+<p data-i="paths">试渲完成后，向导会显示影片和分镜表的完整路径。每次运行都有独立目录，成片放在 runs 里，文件名为 film.mp4。</p>
+</details>
+<noscript>Windows · Start.cmd　macOS / Linux · sh Start.command　<a href="README.md">README</a></noscript>
+</section>
+</main>
+<footer><div><a href="README.md" id="readme" data-i="home">快速开始</a><a href="docs/setup.md" data-i="help">安装排错</a><a href="docs/README.md" data-i="index">制作手册</a></div><small>BLENDER VIDEO LAB　 /　 OFFLINE</small></footer>
+</div>
+<div id="notice" role="status"></div>
+<script>
+const $=id=>document.getElementById(id), text={
+ zh:{manual:'安装指南',design:'技术设计',headline:'做出第一条短片',lead:'用这台电脑生成一座机械日心仪。两个镜头，两秒钟，无需准备素材或注册模型服务。',win:'解压后双击 Start.cmd，或在该目录打开 PowerShell，执行下面的命令。',mac:'在解压后的目录打开终端，运行以下命令。你也可以双击 Start.command。',linux:'在解压后的目录打开终端，运行以下命令。向导会先列出缺少的工具。',copy:'复制',aiTitle:'让 AI 帮我安装',tip:'用能执行终端命令的 AI 助手打开这个文件夹，把以下提示发给它。',aiCopy:'复制提示词',privacy:'会安装什么，记录什么？',info:'向导检查 Python、Blender、FFmpeg 和 ffprobe。你可以选择在独立会话启用 Shot Desk。确认后才安装，硬件摘要只写入 .local/hardware.json。没有遥测。AI 客户端可能将终端内容发送给其服务商。',next:'在哪里看成片？',paths:'试渲完成后，向导会显示影片和分镜表的完整路径。每次运行都有独立目录，成片放在 runs 里，文件名为 film.mp4。',home:'快速开始',help:'安装排错',index:'制作手册',caption:'日心仪 · 实渲样张',movie:'日心仪 · 实渲短片',stillHelp:'点击查看完整画幅。场景中的齿轮、矿石和灯球都由随附的 Blender 脚本生成。',movieHelp:'拖动时间线逐帧查看。第 21 帧从灯球特写切到环绕镜头。',close:'特写',wide:'环绕',play:'播放',pause:'暂停',copied:'已复制',selected:'已选中，请按 Ctrl+C 或 ⌘C',prompt:'阅读 AGENTS.md，按单机流程检查环境。列出缺项和安装来源，经我确认后安装软件和 Shot Desk，记录本机硬件。验证插件并运行 demo，复验后给我影片和分镜表路径。不联网渲染或上传素材。'},
+ en:{manual:'Setup',design:'Design notes',headline:'Render your first film',lead:'Build a clockwork orrery on this computer. Two shots, two seconds. No external assets or model account required.',win:'Double-click Start.cmd, or open PowerShell in the extracted folder and run this command.',mac:'Open Terminal in the extracted folder and run the command below, or double-click Start.command.',linux:'Open a terminal in the extracted folder. This command lists any missing dependencies before installation.',copy:'Copy',aiTitle:'Set up with an AI assistant',tip:'Open this folder in an assistant with terminal access and send this prompt.',aiCopy:'Copy prompt',privacy:'What gets installed and saved?',info:'Check Python, Blender, FFmpeg and ffprobe. Optionally load Shot Desk in an isolated session. Confirm before installing. Hardware details stay in .local/hardware.json. No telemetry. Your AI client may send terminal output to its provider.',next:'Where is the film?',paths:'The wizard prints paths to the movie and storyboard. Look for film.mp4 in the new folder under runs. Each attempt has its own folder.',home:'Quick start',help:'Troubleshooting',index:'Field guide',caption:'Orrery · Rendered still',movie:'Orrery · Short film',stillHelp:'Open the full frame. Every gear, mineral and lamp comes from the included Blender scripts.',movieHelp:'Scrub frame by frame. Frame 21 cuts from the lantern close-up to the orbit.',close:'Detail',wide:'Orbit',play:'Play',pause:'Pause',copied:'Copied',selected:'Selected. Press Ctrl+C or ⌘C.',prompt:'Read AGENTS.md. Check this computer in local mode. List missing software and sources. After confirmation, install the prerequisites and Shot Desk and save the hardware summary locally. Verify the panel, render the demo and verify the film. Return the movie and storyboard paths. No remote rendering or media uploads.'}
+};
+let lang=navigator.language.toLowerCase().startsWith('zh')?'zh':'en';
+let os=/win/i.test(navigator.platform)?'win':/mac/i.test(navigator.platform)?'mac':'linux';
+let movie=false,noticeTimer,animation;
+const film=$('film'), scrub=$('scrub');
+function update(){
+ document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=text[lang][e.dataset.i]);
+ $('language').textContent=lang==='zh'?'EN':'中文';
+ $('readme').href=lang==='zh'?'README.md':'README.en.md';
+ $('instructions').textContent=text[lang][os];
+ $('cmd').textContent=os==='win'?'.\\Start.cmd':'sh Start.command';
+ $('prompt').textContent=text[lang].prompt;
+ document.querySelectorAll('[data-os]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.os===os)));
+ if(movie){document.querySelector('.worktitle').textContent=text[lang].movie;$('monitor-help').textContent=text[lang].movieHelp}
+ paint();
+}
+function paint(){
+ const n=Math.min(47,Math.floor(film.currentTime*24+.0001));
+ $('time').textContent='00:00:0'+Math.floor(n/24)+':'+String(n%24).padStart(2,'0');
+ scrub.value=n;
+ scrub.setAttribute('aria-valuetext',String(n+1)+' / 48');
+ document.querySelectorAll('[data-frame]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.frame===(n<20?0:20))));
+ $('play').setAttribute('aria-label',text[lang][film.paused?'play':'pause']);
+ $('symbol').setAttribute('d',film.paused?'M7 4L21 12L7 20Z':'M6 4h4v16H6zm8 0h4v16h-4z');
+}
+$('language').onclick=()=>{lang=lang==='zh'?'en':'zh';update()};
+document.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{os=b.dataset.os;update()});
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
+ const el=$(b.dataset.copy);
+ try{await navigator.clipboard.writeText(el.textContent);$('notice').textContent=text[lang].copied}
+ catch{const range=document.createRange();range.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(range);$('notice').textContent=text[lang].selected}
+ clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').textContent='',2500);
+});
+function seek(n){
+ film.pause();
+ film.currentTime=(n+.1)/24;
+ paint();
+}
+scrub.oninput=()=>seek(+scrub.value);
+document.querySelectorAll('[data-frame]').forEach(b=>b.onclick=()=>seek(+b.dataset.frame));
+$('play').onclick=()=>film.paused?film.play().catch(()=>displayMovie(false)):film.pause();
+function tick(){paint();if(!film.paused)animation=requestAnimationFrame(tick)}
+film.onplay=()=>{cancelAnimationFrame(animation);tick()};
+film.onpause=film.onseeked=paint;
+function displayMovie(available){
+ movie=available;
+ for(const id of ['film','transport','play','shots'])$(id).hidden=!available;
+ $('poster').hidden=$('still').hidden=available;
+ $('metadata').textContent=available?'1280 × 720　24 FPS':'1600 × 680　PNG';
+ if(available)seek(0);
+ update();
+}
+if(document.documentElement.dataset.film){
+ film.onloadedmetadata=()=>displayMovie(true);
+ film.onerror=()=>displayMovie(false);
+ film.src=document.documentElement.dataset.film;
+}
+update();
+</script>
+</body>
+</html>

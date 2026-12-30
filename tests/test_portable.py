@@ -95,3 +95,25 @@ class Portable(unittest.TestCase):
                 patch.object(setup,'apply',side_effect=AssertionError):
             cli.main(['start'])
         self.assertEqual(list(self.root.iterdir()), [])
+
+    def test_portable_can_coexist_with_an_older_system_blender(self):
+        with patch('platform.system',return_value='Linux'), patch('platform.machine',return_value='x86_64'), \
+                patch.dict(os.environ,{},clear=True), patch.object(tools,'version',return_value='4.2.1'), \
+                patch('shutil.which', return_value='/usr/bin/tool'), \
+                patch.object(tools,'output',side_effect=['ffmpeg version 6.0','libx264','ffprobe version 6.0']):
+            result = cli.main(['setup','--portable'])
+        self.assertFalse(result['ready'])
+        self.assertFalse(result['issues'])
+        self.assertEqual(result['tools']['blender'],'4.2.1')
+        self.assertEqual([d['name'] for d in result['downloads']],['blender'])
+        self.assertFalse(result['commands'])
+
+    def test_forget_does_not_require_a_working_ffmpeg(self):
+        folder = self.root/'.local'
+        folder.mkdir()
+        profile = folder/'hardware.json'
+        profile.write_bytes(b'{}')
+        with patch.dict(os.environ,{'BVL_FFMPEG_DIR':str(self.root/'missing')}), \
+                patch('sys.argv',['bvl','hardware','--clear']), patch('sys.stdout'):
+            cli.entry()
+        self.assertFalse(profile.exists())
