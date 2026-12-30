@@ -1,0 +1,8 @@
+{
+  "id": "pad",
+  "owner": "insulation",
+  "parts": [
+    {"id":"foot","shape":"box","size":[30,70,10],"bevel":1,"material":"rubber"},
+    {"id":"button","shape":"cylinder","size":[12,12,6],"bevel":0.5,"center":[0,0,8],"material":"brass"}
+  ]
+}

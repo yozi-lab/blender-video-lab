@@ -1,0 +1,58 @@
+name: Verify first run
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: ${{ matrix.os }} · clean checkout
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Linux runtime libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y ffmpeg libegl1 libgl1 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6
+          sh Start.command --plan
+      - name: Windows launcher
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: call Start.cmd --plan
+      - name: Check pinned archives and load isolated add-ons
+        run: |
+          python -m bvl setup --portable --addon shot-desk
+          python -m bvl setup --portable --addon shot-desk --apply
+          python -m bvl studio --check
+          python -m bvl doctor
+      - name: Unit and native integration checks
+        run: python scripts/check.py --blender
+      - name: Build, render, decode and inspect the CPU demo
+        shell: python
+        run: |
+          import json, subprocess, sys
+          def bvl(*args):
+              return json.loads(subprocess.check_output([sys.executable, '-m', 'bvl', *args]))
+          result = bvl('demo')
+          quality = bvl('verify', result['run'])
+          assert quality['frames'] == 24 and quality['duration'] == 2
+          assert quality['sha256'] == result['quality']['sha256']
+          assert all(item['passed'] for item in bvl('inspection',result['run'])['shots'].values())
+          print(quality)
+      - name: Check checkout isolation
+        shell: python
+        run: |
+          import subprocess
+          assert not subprocess.check_output(['git','status','--porcelain'])

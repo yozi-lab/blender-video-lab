@@ -1,0 +1,16 @@
+{
+  "units": "mm",
+  "parts": [
+    {"id":"foot","shape":"box","size":[400,400,100],"center":[0,0,50],"material":"wet_stone","bevel":7},
+    {"id":"plate","shape":"box","size":[240,240,40],"center":[0,0,70],"material":"steel","bevel":3,"parent":"foot","face":"+z","gap":[0,0]},
+    {"id":"stud_a","shape":"cylinder","size":[26,26,15],"center":[-86,-86,27.5],"material":"brass","bevel":1.5,"parent":"plate","face":"+z","gap":[0,0]},
+    {"id":"stud_b","shape":"cylinder","size":[26,26,15],"center":[86,-86,27.5],"material":"brass","bevel":1.5,"parent":"plate","face":"+z","gap":[0,0]},
+    {"id":"stud_c","shape":"cylinder","size":[26,26,15],"center":[86,86,27.5],"material":"brass","bevel":1.5,"parent":"plate","face":"+z","gap":[0,0]},
+    {"id":"stud_d","shape":"cylinder","size":[26,26,15],"center":[-86,86,27.5],"material":"brass","bevel":1.5,"parent":"plate","face":"+z","gap":[0,0]},
+    {"id":"post","shape":"cylinder","size":[112,112,610],"center":[0,0,325],"material":"lacquer","bevel":1,"parent":"plate","face":"+z","gap":[0,0]},
+    {"id":"collar","shape":"cylinder","size":[140,140,55],"center":[0,0,332.5],"material":"brass","bevel":3,"parent":"post","face":"+z","gap":[0,0]},
+    {"id":"seal","shape":"cylinder","size":[126,126,8],"center":[0,0,31.5],"material":"rubber","bevel":1,"parent":"collar","face":"+z","gap":[0,0]},
+    {"id":"cap","shape":"cylinder","size":[190,190,40],"center":[0,0,24],"material":"lacquer","bevel":6,"parent":"seal","face":"+z","gap":[0,0]},
+    {"id":"snow","shape":"cylinder","size":[180,180,20],"center":[0,0,30],"material":"snow","bevel":8,"parent":"cap","face":"+z","gap":[0,0]}
+  ]
+}

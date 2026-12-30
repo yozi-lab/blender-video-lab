@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "atelier",
+  "title": "日心仪 · 美术试制",
+  "version": 1,
+  "require_look": true,
+  "require_approval": true,
+  "render": {"width": 1152, "height": 648, "fps": 16, "samples": 12},
+  "shots": [
+    {
+      "id": "orbit", "scene": "orrery", "frames": 28,
+      "description": "博物馆展柜中的机械天文仪。近看能辨认传动结构、金属加工纹路、矿石纹理和太阳的暖光。",
+      "camera": "orbit", "lighting": "dusk", "palette": "brass", "motion": 0.75
+    }
+  ]
+}

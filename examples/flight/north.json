@@ -1,0 +1,13 @@
+{
+  "study": "courtyard",
+  "start": 2,
+  "frames": 84,
+  "fps": 24,
+  "width": 640,
+  "samples": 8,
+  "forward_m": [0, -132],
+  "left_m": 23.3,
+  "drop_m": 38,
+  "bank_fraction": 0.3,
+  "obstacles": ["Parapet"]
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>飞行试镜 · 同帧对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101416;color:#f3f1e9;font:15px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(94%,1300px);margin:3.5vh auto}header,nav,footer,.legend,figcaption{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header,footer,figcaption{justify-content:space-between}h1{font-size:clamp(21px,3vw,31px);letter-spacing:.035em;margin:0}small,footer,header span{color:#adbbbf}
+section{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 22px}figure{margin:0;min-width:0}img{width:100%;aspect-ratio:16/9;display:block;background:#202729}
+figcaption{font-size:15px;padding:6px 0 10px}a{color:#a6c1ca;font-size:13px;text-decoration:none}a:hover{text-decoration:underline}
+b{color:#edbb7c;font-weight:600}output{font:15px ui-monospace,monospace}button,select{border:1px solid #414d51;color:inherit;background:#192124;border-radius:6px;padding:7px 12px;font:inherit;cursor:pointer}
+button:hover,select:hover{background:#344245}#play{background:#b7e6d8;color:#0a2925;border-color:transparent;font-weight:600;min-width:82px}
+nav{gap:9px}nav output{margin-left:auto}.legend{margin:16px 0 6px;font-size:14px}.legend span:first-child{color:#76ddcb}
+#chart{width:100%;height:108px;display:block;background:#171e20;cursor:crosshair}input{width:100%;accent-color:#b7e6d8;margin:7px 0 0;height:17px;cursor:pointer}
+footer{font-size:13px;margin:15px 0}#err{color:#ff997e}@media(max-width:730px){section{grid-template-columns:1fr;gap:6px;margin:8px 0 12px}main{margin:15px auto}figcaption{padding:3px 0}header{gap:4px}nav{gap:6px}button,select{font-size:13px;padding:5px 8px}.legend{gap:10px;font-size:13px}output{font-size:13px}#chart{height:75px}}
+</style>
+<main>
+<header><h1>飞行试镜 <small> / 同帧对照</small></h1><span id="info"></span></header>
+<section>
+<figure><figcaption><span><b>A</b>　基础运镜</span><a href="preview/level.mp4">单看 A ↗</a></figcaption><img id="a" alt="基础机位"></figure>
+<figure><figcaption><span><b>B</b>　转弯时随动倾斜</span><a href="preview/bank.mp4">单看 B ↗</a></figcaption><img id="b" alt="随动机位"></figure>
+</section>
+<nav>
+<button id="play">▶ 播放</button><button id="prev" aria-label="上一帧">←</button><button id="next" aria-label="下一帧">→</button>
+<select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option></select>
+<button id="peak">正向峰值</button><button id="dip">反向峰值</button><output id="counter"></output>
+</nav>
+<div class="legend"><span>预期角度 <output id="expect"></output></span><b>实测 <output id="actual"></output></b><span id="error"></span></div>
+<canvas id="chart" aria-label="各帧的相对滚转角，横轴为时间"></canvas>
+<input id="seek" type="range" aria-label="定位帧" min="1" step="1">
+<footer><span>按左右键逐帧看，空格播放。角度以画面顺时针为正。<span id="err" role="alert"></span></span><a href="preview/pair.mp4">并排视频 ↗</a><a href="preview/roll.json">逐帧数据 ↗</a></footer>
+</main>
+<script>
+const {rows,fps,width}=/*DATA*/, n=rows.length, el=id=>document.getElementById(id);
+const path=f=>'preview/frames/frame_'+String(f).padStart(4,'0')+'.png';
+const chart=el('chart'), ctx=chart.getContext('2d'), range=el('seek');
+const extreme=sign=>rows.reduce((j,r,i)=>sign*r.expected_deg>sign*rows[j].expected_deg?i:j,0);
+let index=extreme(1),timer=null;
+range.max=n;el('info').textContent=width+' × '+(width*9/16)+'　 /　'+fps+' fps　 /　'+(n/fps).toFixed(2)+' 秒';
+function graph(){
+ const w=chart.width=chart.clientWidth*2,h=chart.height=chart.clientHeight*2;
+ const x=i=>i*(w-12)/(n-1)+6, y=a=>h*(.5-a/55);
+ ctx.strokeStyle='#465355';ctx.beginPath();ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.stroke();
+ ctx.lineWidth=4;ctx.strokeStyle='#76ddcb';ctx.beginPath();rows.forEach((r,i)=>ctx.lineTo(x(i),y(r.expected_deg)));ctx.stroke();
+ ctx.fillStyle='#edbb7c';rows.forEach((r,i)=>{if(r.measured_deg==null)return;ctx.beginPath();ctx.arc(x(i),y(r.measured_deg),i===index?9:3,0,2*Math.PI);ctx.fill()});
+ ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x(index),0);ctx.lineTo(x(index),h);ctx.stroke();
+}
+const angle=a=>a==null?'待核':a.toFixed(2)+'°';
+function show(i){
+ index=(i+n)%n;const r=rows[index];range.value=index+1;
+ el('a').src=path(index+1);el('b').src=path(index+1+n);
+ el('counter').textContent='F'+(index+1)+' / '+n+'　'+(index/fps).toFixed(2)+' s';
+ el('expect').textContent=angle(r.expected_deg);el('actual').textContent=angle(r.measured_deg);
+ el('error').textContent='误差 '+angle(r.error_deg)+(r.status==='matched'?'':' · 待复查');graph();
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='▶ 播放'}
+function jump(i){stop();show(i)}
+function toggle(){if(timer)return stop();el('play').textContent='Ⅱ 暂停';timer=setInterval(()=>show(index+1),1000/fps/Number(el('speed').value))}
+for(const id of ['a','b'])el(id).onerror=()=>{stop();el('err').textContent=' 缺少预演帧，请检查文件。'};
+el('play').onclick=toggle;el('prev').onclick=()=>jump(index-1);el('next').onclick=()=>jump(index+1);
+el('peak').onclick=()=>jump(extreme(1));el('dip').onclick=()=>jump(extreme(-1));
+el('speed').onchange=()=>{if(timer){stop();toggle()}};
+range.oninput=()=>jump(+range.value-1);chart.onclick=e=>jump(Math.round(e.offsetX/chart.clientWidth*(n-1)));
+window.onresize=graph;window.onkeydown=e=>{
+ if(e.target.tagName==='SELECT')return;
+ if(['ArrowRight','ArrowLeft',' '].includes(e.key)){e.preventDefault();if(e.key===' ')toggle();else jump(index+(e.key==='ArrowRight'?1:-1))}
+};
+show(index);
+</script></html>

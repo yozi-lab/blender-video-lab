@@ -1,0 +1,37 @@
+{
+  "id": "fullhd-proof",
+  "render": {
+    "fps": 24,
+    "height": 1080,
+    "samples": 2,
+    "width": 1920
+  },
+  "schema": 1,
+  "script": "指针划过刻度，镜头切到黄铜太阳系仪。两套不同的机械运动，量出不同尺度的时间。",
+  "shots": [
+    {
+      "camera": "push",
+      "description": "推近转轮，红针扫过刻度。",
+      "frames": 96,
+      "id": "tick",
+      "lighting": "studio",
+      "motion": 0.45,
+      "palette": "brass",
+      "scene": "wheel",
+      "subtitle": "指针走过一秒"
+    },
+    {
+      "camera": "orbit",
+      "description": "切到太阳系仪，沿轨道环绕，露出行星与底座。",
+      "frames": 144,
+      "id": "orbit",
+      "lighting": "dusk",
+      "motion": 0.75,
+      "palette": "porcelain",
+      "scene": "orrery",
+      "subtitle": "行星走过一年"
+    }
+  ],
+  "title": "1080p 试帧检查",
+  "version": 1
+}

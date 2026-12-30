@@ -1,0 +1,8 @@
+{
+  "id": "grip",
+  "owner": "metals",
+  "parts": [
+    {"id":"tube", "shape":"tube", "radius":4, "material":"steel",
+     "points":[[0,0,0],[0,0,48],[3,0,55],[10,0,58],[40,0,58],[47,0,55],[50,0,48],[50,0,0]]}
+  ]
+}

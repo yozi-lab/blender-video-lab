@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:; script-src 'sha256-SCRIPT_HASH'; base-uri 'none'; form-action 'none'">
+<title>双片验收 · Blender Video Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#101516;--fg:#f0f3ee;--sub:#adc0bc;--rule:#334243;--ice:#8ce0cb;--sun:#f1be85;--panel:#1a2224}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main,header,footer{width:min(1160px,93%);margin:auto}header,nav,.row,.bar,.links,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}header{min-height:76px;border-bottom:1px solid var(--rule);padding:12px 0}
+nav a,.links a,button{background:transparent;font:inherit;color:var(--sub);cursor:pointer;border:1px solid var(--rule);border-radius:7px;padding:6px 13px}
+a{color:var(--ice);text-decoration:none}button:hover,a:hover,button[aria-pressed=true],nav .active{color:var(--fg);border-color:var(--ice);background:#1f3734}
+:focus-visible{outline:2px solid var(--sun);outline-offset:4px}p{margin:6px 0 14px}h1,h2,h3{line-height:1.32;margin:0 0 12px}
+h1{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.04em;font-weight:620}h2{font-size:24px}h3{font-size:19px}
+.title{padding:36px 0 15px}.brand,.micro,.nums,.tag,code,td,.stat strong{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.brand,.micro{color:var(--ice);font-size:13px;letter-spacing:.1em;font-weight:600}.brand{display:flex;align-items:center;gap:11px}
+.brand:before{content:"";display:inline-block;width:23px;height:14px;border:2px solid currentColor;border-left-width:6px;box-shadow:inset -7px 0 #3e6159}
+.micro{margin-bottom:10px}.dim,small,td,footer{color:var(--sub)}small,footer{font-size:13px}.warm,.tag{color:var(--sun)}.good{color:var(--ice)}
+.tag{border:1px solid #695039;background:#35291e;border-radius:5px;padding:4px 9px;font-size:13px}
+.pair,.triplet,.facts,.grids{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.triplet{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.facts{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:15px 0}
+.card{display:block;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--panel);color:var(--fg)}
+.card>img{width:100%;display:block;aspect-ratio:2/1;object-fit:cover}.in{padding:21px 22px}.card h2{margin:0}.card p{color:var(--sub)}
+.card .nums{font-size:22px;letter-spacing:-.05em}.cta{border-top:1px solid var(--rule);padding-top:14px;color:var(--ice);margin-top:14px}
+.band{border-block:1px solid var(--rule);margin:25px 0;padding:20px 0}.band strong{color:var(--sun)}
+section{margin:32px 0}footer{padding:18px 0 36px;margin-top:40px;border-top:1px solid var(--rule)}
+.stat strong{display:block;font-size:25px;font-weight:500;letter-spacing:-.04em}.stat small{display:block}.bar{margin:14px 0;gap:8px}
+.viewer{width:100%;position:relative;overflow:hidden;background:#090d0d;border-radius:8px;isolation:isolate}
+.viewer img,.box img{position:absolute;display:block;user-select:none;width:100%;height:100%;max-width:none;top:0;left:0}
+#edge{position:absolute;top:0;bottom:0;border-left:2px solid white;box-shadow:0 0 5px #000;pointer-events:none}
+#edge:before{content:"↔";position:absolute;left:-16px;top:47%;line-height:30px;width:30px;text-align:center;background:white;color:black;border-radius:50%}
+input[type=range]{width:100%;cursor:ew-resize;accent-color:var(--ice);margin:8px 0;min-height:22px}
+#wipe{position:absolute;inset:0;height:100%;margin:0;opacity:0}.viewer:focus-within{outline:2px solid var(--ice)}
+.corner{position:absolute;bottom:11px;padding:4px 10px;border-radius:4px;font-size:13px;background:#0b1214da;pointer-events:none}
+.legend{justify-content:space-between;padding-top:8px}.box{overflow:hidden;position:relative;isolation:isolate;background:black;border-radius:4px}.box img{image-rendering:pixelated}
+.box.diff{filter:brightness(6)}.box.diff img+img{mix-blend-mode:difference}figure{margin:0;min-width:0}figcaption{margin-top:6px;font-size:14px}
+.plot{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:17px 20px}
+svg{width:100%;display:block;overflow:visible;height:120px;margin-top:10px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}td,th{padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:500}th:first-child, td:first-child{padding-left:0}td:last-child{text-align:right}td{overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:145px 1fr;margin:0}dt,dd{padding:11px 0;border-bottom:1px solid var(--rule);margin:0}
+dd{color:var(--sub);overflow-wrap:anywhere}details{border-top:1px solid var(--rule);padding:15px 0}
+summary{cursor:pointer;font-weight:500}code{color:var(--sub);font-size:12px;overflow-wrap:anywhere}pre{white-space:pre-wrap;background:var(--panel);padding:12px}
+[hidden]{display:none!important}
+@media(max-width:760px){.pair,.grids{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.brand{font-size:12px}.in{padding:16px}
+nav a,.links a,button{padding:6px 10px;font-size:14px}.triplet{grid-template-columns:1fr}nav,.bar{gap:6px}.title{padding-top:24px}
+dl{grid-template-columns:1fr}dt{border:0;padding:10px 0 0}dd{padding:3px 0 10px}.stat strong{font-size:21px}td,th{padding:8px 4px;font-size:13px}
+.corner{font-size:11px;padding:2px 6px;bottom:5px}.tag{font-size:12px}.plot{padding:10px}.box{max-width:450px;margin:auto}}
+</style></head>
+<body>
+<header><a href="index.html" class="brand">BLENDER VIDEO LAB &nbsp; / &nbsp; 05</a><nav id="nav"></nav></header>
+<main id="app"></main>
+<footer>只读快照 &nbsp; · &nbsp; <a href="acceptance.json">逐帧测量与来源清单</a> &nbsp; · &nbsp; 审批与素材变更后，需重新核验。<br><code id="version"></code></footer>
+<script type="application/json" id="data">ACCEPTANCE_DATA</script>
+<script>
+'use strict';
+const data=JSON.parse(document.querySelector('#data').textContent);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const num=n=>n==null?'∞':n.toFixed(2);
+const time=(n,fps)=>((n-1)/fps).toFixed(4).replace(/0$/,'');
+const frame=n=>'F'+String(n).padStart(3,'0');
+const db=m=>m?10*Math.log10(65025/m):null;
+const filmLink=f=>'film-'+f.id+'.html';
+const selected=f=>f.quality.profiles[f.quality.selected.profile];
+const state=d=>({draft:'配音草稿 · 未批准',rejected:'已退回',stale:'批准已失效',approved:'已记录批准',pending:'尚未批准'})[d.status];
+const subtitle=v=>v.width+' × '+v.height+'　'+v.fps+' fps　'+v.frames+' 帧　'+v.duration+' 秒';
+const files=Object.values(data.sources).reduce((n,r)=>n+r.files,0);
+const film=data.films.find(f=>f.id===data.active);
+$('nav').innerHTML='<a class="'+(!film?'active':'')+'" href="index.html">总览</a>'+data.films.map(f=>
+  '<a class="'+(film===f?'active':'')+'" href="'+filmLink(f)+'">'+esc(f.title)+'</a>').join('');
+$('version').textContent=data.name+'  /  '+data.ffmpeg;
+function links(){
+ const p=data.plan, items=[['reviews',p.review,'审片意见'],['previews',p.preview,'动态预览'],['post',p.parent,'原长基线'],['post',p.post,'剪辑试听'],['comparisons',p.assist,'同源演练']];
+ return '<section><h2>已有工作流</h2><div class="links">'+items.map(([a,b,c])=>'<a href="../../'+a+'/'+b+'/index.html">'+c+' ↗</a>').join('')+'</div></section>';
+}
+function card(f){
+ const q=f.quality,v=q.video,a=q.profiles.default,b=selected(f),cut=f.versions.post;
+ const key=cut.events[0]?.global, img=f.examples.find(e=>e.frame===key)||f.examples[0];
+ return '<a class="card" href="'+filmLink(f)+'"><img src="'+img.master+'" alt="'+esc(f.title)+' '+frame(img.frame)+' 正式帧"><div class="in">'+
+ '<div class="row"><h2>'+esc(f.title)+' <small>V'+f.version+'</small></h2><span class="tag">'+state(cut.decision)+'</span></div>'+
+ '<p>'+subtitle(v)+'</p><div class="stats"><div><small>全片 RGB PSNR · dB</small><div class="nums">'+num(a.db)+' → <span class="good">'+num(b.db)+'</span></div></div>'+
+ '<div><small>默认解码误差最大</small><div class="nums">'+frame(a.worst)+'</div></div></div>'+
+ '<div class="row cta"><span>查看 '+f.examples.length+' 处同帧对照</span><span>↗</span></div></div></a>';
+}
+function overview(){
+ const frames=data.films.reduce((n,f)=>n+f.quality.video.frames,0);
+ const held=data.films.reduce((n,f)=>n+f.quality.selected.holdout,0);
+ const improved=data.films.reduce((n,f)=>n+f.quality.selected.improved,0);
+ $('app').innerHTML='<div class="title"><div class="micro">ARCHIVE REVIEW　/　双片集成验收</div><h1>原片与正式帧的差距</h1>'+
+ '<p class="dim">'+frames+' 帧逐帧对齐，所有缩小预览与源帧像素匹配。点开影片，拖动分界线或检查原尺寸细节。</p></div>'+
+ '<div class="pair">'+data.films.map(card).join('')+'</div>'+
+ '<div class="band"><strong>本轮仅优化离线看图。</strong> 每镜前 5 帧用于选择解码方式，其余 '+held+' 帧中有 '+improved+' 帧的 RGB 均方误差下降。'+
+ '分数越高越接近原图。两部旧 MP4 的内容保持原样，整体观感仍需人工判断。</div>'+
+ '<h2>已核对的环节</h2><dl><dt>原片与预览</dt><dd>检查工程和帧序列摘要、逐帧时间戳、视频与字幕轨道，并重算全部预览像素。</dd>'+
+ '<dt>剪辑与声音</dt><dd>沿父版重算入出点、事件、字幕和 48 kHz 配音窗口。核对已有运动报告，未重新运行 Blender。</dd>'+
+ '<dt>版本与退回</dt><dd>检查后期决定和素材版本，演练越序、退回和换版失效。仅作同源对照，未采用模型候选。</dd>'+
+ '<dt>本轮边界</dt><dd>'+files+' 个既有文件在测量前后保持一致。未输出新片，未改审批。原工程的建场复查范围详见各片。</dd></dl>'+links();
+}
+function fact(label,value,style=''){
+ return '<div class="stat"><small>'+label+'</small><strong class="'+style+'">'+value+'</strong></div>';
+}
+function matrix(q){
+ const s=q.selected,a=q.profiles;
+ const names=[['default','默认解码'],['bt601','固定 601'],['bt709','固定 709'],[s.trial,'居中色度 · '+s.matrix.slice(2)]];
+ return '<section><h2>色彩和压缩</h2><div class="grids"><div><h3>旧 MP4 解码实测</h3>'+
+ '<table><tr><th>方法</th><th>RGB 均方误差</th><th>PSNR / dB</th></tr>'+names.map(([k,n])=>'<tr><td>'+n+'</td><td>'+num(a[k].mse)+'</td><td>'+num(a[k].db)+'</td></tr>').join('')+'</table>'+
+ '<p class="dim">正式 PNG 为全范围 RGB。旧片为有限范围 4:2:0，色度位置标为 '+esc(q.chroma_location)+'。两端原色 '+esc(q.png.color_primaries)+'，传递曲线 '+esc(q.png.color_transfer)+'。</p>'+
+ '<p>旧片矩阵标记为 '+esc(q.video.color.color_space)+'。'+(s.profile==='default'?'独立复核条件不足，保留默认解码。':'本片静帧使用 '+s.matrix.toUpperCase()+'、居中采样、Lanczos 色度插值和高精度舍入。')+'</p></div>'+
+ '<div><h3>压缩残差估算</h3><p>以 PNG 重建 '+s.matrix.toUpperCase()+' 4:2:0 基准。原片解码后的亮度 Y 与色度 U、V 分别为 <span class="good">'+['y','u','v'].map(k=>num(q.yuv[k].db)).join(' / ')+' dB</span>。没有保留编码器输入，差值还包含颜色转换偏差。</p>'+
+ '<h3>仅模拟色度采样</h3><p>按 709 进行 RGB 往返，4:2:0 为 '+num(a.sim420.db)+' dB，4:4:4 为 '+num(a.sim444.db)+' dB。仅经过像素格式转换，未做 H.264 编码。</p>'+
+ '<p class="dim">无法据此预测新片码率、播放兼容性、模型收益或重渲画质。没有修改旧片标记和导出设置。</p></div></div></section>';
+}
+function checks(f){
+ const q=f.quality,base=f.versions.parent,v=f.versions.post;
+ const missing=f.shots.filter(s=>!s.audited).map(s=>s.id);
+ return '<section><h2>从原片到试听版</h2><dl><dt>工程来源</dt><dd>'+f.shots.map(s=>s.id+' · '+esc(s.device)+' · '+frame(s.first)+'–'+frame(s.last)).join('　')+
+ '<br>'+(missing.length?'未验证新版建场复查，旧工程缺少对应回执。':'各镜建场回执已核对。')+'</dd>'+
+ '<dt>时序与预览</dt><dd>'+q.preview_pixels+' 帧时间戳从零开始，按原帧率递增。预览缩放像素逐帧一致，未检出明显邻帧错位。</dd>'+
+ '<dt>声音与字幕</dt><dd>'+(q.audio?'原片 '+q.audio.channels+' 声道，'+q.audio.samples+' 个采样帧。':'原片无声。')+
+ (q.video.subtitles?'原片字幕文本与时码匹配。':'原片无字幕。')+'剪辑混音 '+v.sound.samples+' 个采样帧。</dd>'+
+ '<dt>原长基线</dt><dd>'+data.plan.parent+' · '+base.total+' 帧 · '+state(base.decision)+'</dd>'+
+ '<dt>剪辑试听</dt><dd>'+data.plan.post+' · '+v.total+' 帧 · '+state(v.decision)+'<br>'+esc(v.note)+'</dd>'+
+ '<dt>运动与审批</dt><dd>原工程运动报告 '+esc(v.motion)+'，记录 '+v.issues.length+' 项异常。'+
+ (f.render_approval_required?'存档预览无法签发渲染批准。':'旧项目未启用两步渲染审批。')+
+ '六种状态仅在内存中演练，退回与换版后均不放行。</dd>'+
+ '<dt>同帧对照</dt><dd>两侧都是同一原片，未替换镜头。模型画质和成本均未验证。</dd></dl>'+
+ '<table><tr><th>镜头</th><th>源帧</th><th>剪辑帧</th><th>采样区间 [起, 止)</th></tr>'+
+ v.clips.map(c=>'<tr><td>'+c.shot+'</td><td>'+c.source.join('–')+'</td><td>'+c.edit.join('–')+'</td><td>'+c.samples.join('–')+'</td></tr>').join('')+'</table>'+
+ '<details><summary>剪辑事件、字幕与配音窗口</summary>'+
+ v.events.map(e=>'<p>'+frame(e.global)+' · '+time(e.global,q.video.fps)+' 秒　'+esc(e.label)+'</p>').join('')+
+ (v.srt?'<pre>'+esc(v.srt)+'</pre>':'<p>无字幕</p>')+
+ v.sound.windows.map(([a,b,c],i)=>'<p>第 '+(i+1)+' 句　采样 '+a+' 到 '+b+'，距窗口结束还剩 '+(c-b)+' 个采样帧。</p>').join('')+'</details>'+
+ '<details><summary>源版本与分镜摘要</summary><p><code>'+f.run+'<br>MP4 '+q.video.sha256+'<br>审片 '+f.review+'<br>预览 '+f.preview+'<br>原始版本 '+f.archive+'</code></p>'+
+ f.shots.map(s=>'<p>'+s.id+'<br><code>工程 '+s.sceneHash+'<br>序列 '+s.sequenceHash+'</code></p>').join('')+'</details></section>';
+}
+function chart(f){
+ const q=f.quality, a=q.mse.default, b=q.mse[q.selected.profile], count=a.length;
+ const all=[...a,...b].map(x=>db(x)??60);
+ const lo=Math.floor(Math.min(...all))-1,hi=Math.ceil(Math.max(...all))+1;
+ function line(values,color){
+  const pts=values.map((x,i)=>[1000*i/Math.max(1,count-1),100*(hi-(db(x)??60))/(hi-lo)].join(',')).join(' ');
+  return '<polyline fill="none" vector-effect="non-scaling-stroke" stroke-width="2" stroke="'+color+'" points="'+pts+'"/>';
+ }
+ $('lines').innerHTML=line(a,'#f1be85')+line(b,'#8ce0cb')+
+  '<line id="cursor" x1="0" x2="0" y1="0" y2="100" stroke="#fafafa" vector-effect="non-scaling-stroke"/>';
+ $('scale').textContent=lo+' – '+hi+' dB';
+ const seek=$('seek');
+ seek.max=count;
+ function show(n){
+  const x=1000*(n-1)/Math.max(1,count-1),y=q.temporal.steps[n-1];
+  $('cursor').setAttribute('x1',x);
+  $('cursor').setAttribute('x2',x);
+  $('probe').textContent=frame(n)+' · '+time(n,q.video.fps)+' 秒　'+num(db(a[n-1]))+' → '+num(db(b[n-1]))+' dB';
+  $('step').textContent=n===1?'首帧无前帧可比。':
+   '与上一帧的平均亮度差（96×54 缩图）　PNG '+y[0].toFixed(3)+' / MP4 '+y[1].toFixed(3)+'，满量程 255。'+
+   (f.shots.some(s=>s.first===n)?' 这里是原片切点。':'');
+ }
+ seek.oninput=()=>show(+seek.value);
+ return n=>{seek.value=n;show(n)};
+}
+function detail(f){
+ const q=f.quality,v=q.video, s=q.selected, a=q.profiles.default,b=selected(f), title=esc(f.title);
+ document.title=f.title+' · 画质验收';
+ $('app').innerHTML='<div class="title"><div class="micro">FRAME INSPECTION　/　V'+f.version+'</div>'+
+ '<div class="row"><h1>'+title+'</h1><span class="tag">'+state(f.versions.post.decision)+'</span></div><div class="dim">'+subtitle(v)+'　·　旧片静帧解码对照</div></div>'+
+ '<div class="facts">'+fact('默认解码 · dB',num(a.db),'warm')+fact('选用解码 · dB',num(b.db),'good')+
+ fact('留出帧误差下降',s.improved+' / '+s.holdout)+fact('默认误差最大',frame(a.worst))+'</div>'+
+ '<div id="tabs" class="bar" role="group" aria-label="重点帧"></div><div class="row"><h3 id="position"></h3><span id="location" class="dim"></span></div>'+
+ '<p id="note"></p><div id="view" class="viewer"><img id="back" alt="右侧解码"><img id="front" alt="左侧基准"><div id="edge"></div>'+
+ '<span class="corner" style="left:10px" id="lhs"></span><span class="corner" style="right:10px" id="rhs"></span>'+
+ '<input id="wipe" type="range" aria-label="左右画面分界" value="50"></div>'+
+ '<div class="row"><div id="modes" class="bar"></div><small>拖动分界线，或聚焦后用方向键移动</small></div>'+
+ '<section><div class="row"><h2>同一区域放大</h2><button id="diff" aria-pressed="false">显示解码差值 ×6</button></div>'+
+ '<p class="dim" id="roi"></p><div id="crops" class="triplet"></div><p><small>点击图下链接打开完整 PNG。差值仅辅助定位，对比分数来自原尺寸像素。</small></p></section>'+
+ '<section><h2>逐帧误差</h2><p>用全部像素和三通道的均方误差计算 PSNR，越高越接近正式 PNG。下方滑块只查数值。</p>'+
+ '<div class="plot"><div class="row"><strong id="probe" class="nums"></strong><div><span class="warm">━ 默认</span>　<span class="good">━ 选用</span>　<small id="scale"></small></div></div>'+
+ '<svg id="lines" aria-label="逐帧 RGB PSNR 曲线" viewBox="0 0 1000 100" preserveAspectRatio="none"></svg>'+
+ '<input id="seek" type="range" min="1" aria-label="查阅逐帧误差"><small id="step"></small></div>'+
+ '<p class="dim">用每镜前 5 帧选参数，共 '+s.training+' 帧。其余 '+s.holdout+' 帧独立复核，默认 '+num(s.baseline_db)+' dB，候选 '+num(s.holdout_db)+' dB。'+
+ '全片分数与局部框分数可能走势不同。邻帧差用于定位突变，不能判定动作是否自然。</p></section>'+matrix(q)+checks(f)+links();
+ $('view').style.aspectRatio=v.width+'/'+v.height;
+ let item=f.examples[0], mode=0, diff=false;
+ const setChart=chart(f);
+ const pairs=[[0,2],[0,1],[1,2]], labels=['正式 PNG','默认解码','选用解码'];
+ function sources(){return [item.master,item.before.path,item.after.path]}
+ function wipe(){
+  const pct=$('wipe').value;
+  $('front').style.clipPath='inset(0 '+(100-pct)+'% 0 0)';
+  $('edge').style.left=pct+'%';
+ }
+ function compare(){
+  const [l,r]=pairs[mode], paths=sources();
+  $('back').src=paths[r];$('front').src=paths[l];
+  $('lhs').textContent=labels[l];$('rhs').textContent=labels[r];
+  [...$('modes').children].forEach((el,i)=>el.setAttribute('aria-pressed',i===mode));
+  wipe();
+ }
+ function crop(){
+  const [x,y,w,h]=item.box, delta=item.before.mse-item.after.mse;
+  $('roi').textContent='取样框 '+w+' × '+h+'　左上角 ('+x+', '+y+')　·　'+
+   (delta===0?'局部误差持平':'局部均方误差'+(delta>0?'下降 ':'上升 ')+Math.abs(delta).toFixed(2));
+  const style='width:'+100*v.width/w+'%;height:'+100*v.height/h+'%;left:'+(-100*x/w)+'%;top:'+(-100*y/h)+'%';
+  const img=(path)=>'<img alt="" style="'+style+'" src="'+path+'">';
+  $('crops').innerHTML=sources().map((path,i)=>{
+   const result=[null,item.before,item.after][i];
+   return '<figure><div class="box'+(diff&&i?' diff':'')+'" style="aspect-ratio:'+w+'/'+h+'">'+
+    (diff&&i?img(item.master):'')+img(path)+'</div><figcaption><a href="'+path+'">'+labels[i]+' ↗</a>　'+
+    (i?num(result.db)+' dB':'基准')+'</figcaption></figure>';
+  }).join('');
+  $('diff').textContent=diff?'恢复正常画面':'显示解码差值 ×6';
+  $('diff').setAttribute('aria-pressed',diff);
+ }
+ function pick(i){
+  item=f.examples[i];
+  const n=item.frame,segment=f.versions.post.clips.filter(c=>n>=c.source[0]&&n<=c.source[1]);
+  $('position').textContent=frame(n)+'　'+time(n,v.fps)+' 秒　/　'+item.shot+' '+frame(item.local);
+  $('location').textContent=segment.length?'剪辑版 '+segment.map(c=>frame(c.edit[0]+n-c.source[0])).join('、'):'未收入剪辑版';
+  $('note').textContent=item.label;
+  [...$('tabs').children].forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
+  compare(); crop(); setChart(n);
+ }
+ function button(container,label,click){
+  const b=document.createElement('button');b.textContent=label;b.onclick=click;$(container).appendChild(b);
+ }
+ f.examples.forEach((e,i)=>button('tabs',frame(e.frame),()=>pick(i)));
+ pairs.forEach(([l,r],i)=>button('modes',labels[l]+' / '+labels[r],()=>{mode=i;compare()}));
+ $('wipe').oninput=wipe;
+ $('diff').onclick=()=>{diff=!diff;crop()};
+ pick(0);
+}
+if(film)detail(film);else overview();
+</script></body></html>

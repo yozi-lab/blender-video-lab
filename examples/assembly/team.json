@@ -1,0 +1,10 @@
+{
+  "units": "mm",
+  "modules": [
+    {"id":"grip", "visible_frames":[1,264], "owner":"metals", "origin":[0,0,0], "rotation":[0,0,90]},
+    {"id":"pad", "visible_frames":[81,132], "owner":"insulation", "origin":[0,25,-5]}
+  ],
+  "joints": [
+    {"a":["grip.tube",50,0,0], "b":["pad.foot",0,25,5], "gap":[0,0]}
+  ]
+}

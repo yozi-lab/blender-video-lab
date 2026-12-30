@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "cover",
+  "title": "日心仪 · A study in brass",
+  "version": 1,
+  "require_look": true,
+  "render": {"width": 1600, "height": 680, "fps": 24, "samples": 40},
+  "shots": [
+    {
+      "id": "brass", "scene": "orrery", "frames": 24, "atelier": "light",
+      "description": "The sun and its clockwork mechanism.",
+      "camera": "detail", "lighting": "dusk", "palette": "brass", "motion": 0.7
+    }
+  ]
+}

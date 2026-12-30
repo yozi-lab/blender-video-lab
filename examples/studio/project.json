@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "id": "asset-test",
+  "version": 1,
+  "title": "资产与机位检查",
+  "require_approval": true,
+  "render": {
+    "width": 960,
+    "height": 540,
+    "fps": 24,
+    "samples": 20
+  },
+  "shots": [
+    {
+      "id": "packshot",
+      "scene": "product",
+      "frames": 1,
+      "description": "金属水瓶、木桌与柔光棚，检查边缘反射和接地。",
+      "instances": [
+        {
+          "id": "bottle",
+          "model": "bottle@1",
+          "height_m": 0.265,
+          "detail": "close",
+          "rotation_deg": [
+            0,
+            0,
+            -42
+          ]
+        }
+      ],
+      "ground": "walnut@1",
+      "tiling_m": 1.2,
+      "environment": {
+        "hdri": "studio-light@1",
+        "strength": 0.22,
+        "rotation_deg": 65
+      },
+      "cinema": {
+        "position": [
+          0.24,
+          -0.93,
+          0.39
+        ],
+        "aim": "bottle",
+        "focus": "bottle",
+        "lens_mm": 56,
+        "f_stop": 5.6,
+        "blades": 9,
+        "aim_offset": [
+          0,
+          0,
+          0.005
+        ]
+      },
+      "framing": {
+        "subjects": [
+          "bottle"
+        ]
+      }
+    },
+    {
+      "id": "nature",
+      "scene": "outdoor",
+      "frames": 1,
+      "description": "林地提灯与斜射阳光，检查地表法线、远景和阴影。",
+      "instances": [
+        {
+          "id": "lantern",
+          "model": "lantern@1",
+          "height_m": 1.6,
+          "rotation_deg": [
+            0,
+            0,
+            -16
+          ],
+          "detail": "medium"
+        }
+      ],
+      "ground": "forest@1",
+      "tiling_m": 2.6,
+      "seed": 46,
+      "scatter": 62,
+      "sun": {
+        "elevation_deg": 12,
+        "azimuth_deg": 146,
+        "angle_deg": 3,
+        "energy": 5.5
+      },
+      "environment": {
+        "hdri": "autumn-woods@1",
+        "strength": 0.65,
+        "rotation_deg": 18
+      },
+      "cinema": {
+        "position": [
+          1.7,
+          -5.8,
+          0.78
+        ],
+        "aim": "lantern",
+        "focus": "lantern",
+        "lens_mm": 55,
+        "f_stop": 1.8,
+        "blades": 9,
+        "shift_x": 0.08,
+        "aim_offset": [
+          0,
+          0,
+          0.01
+        ]
+      },
+      "framing": {
+        "subjects": [
+          "lantern"
+        ]
+      },
+      "ground_radius_m": 5.5,
+      "grass": 4600
+    }
+  ]
+}

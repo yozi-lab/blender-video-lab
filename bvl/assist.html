@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; style-src 'unsafe-inline'; script-src 'sha256-SCRIPT_HASH'; base-uri 'none'">
+<title>镜头对照 · Blender Video Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#101416;--panel:#1a1f22;--line:#343d42;--fg:#f4f4ee;--dim:#b0bdc0;--mint:#a4e4ce;--gold:#ffd093}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:auto;padding:0 4vw 28px;max-width:1570px;background:var(--bg);color:var(--fg);font:15px/1.65 system-ui,'PingFang SC',sans-serif;overflow-wrap:anywhere}
+h1,h2,p,figure{margin:0}
+header,nav,footer,.row,figcaption,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,figcaption,.between,footer{justify-content:space-between}
+header,footer{padding:17px 0;border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);border-bottom:0;margin-top:24px}
+.brand{font-weight:650;font-size:17px}.brand small{letter-spacing:.14em;font-size:11px}
+svg,b,.mint{color:var(--mint)}
+small,footer,.dim{color:var(--dim);font-size:13px}
+output,time,.mono{font:13px/1.55 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+nav{background:#20262a;border-radius:9px;padding:4px}
+h1{font-size:clamp(26px,3vw,38px);line-height:1.35}h2{font-size:17px}
+.heading{margin:21px 0 16px}
+button,input{font:inherit;accent-color:var(--mint)}
+button{cursor:pointer;color:inherit;background:#2b3236;border:0;border-radius:6px;font-size:14px;padding:7px 13px}
+button:hover{background:#39434a}
+button[aria-pressed=true],#play{color:#10211d;background:var(--mint)}
+button:disabled{cursor:default;opacity:.54}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#banner{background:#30291f;color:var(--gold);border-radius:7px;padding:10px 15px;margin-bottom:15px}
+#status,.warn{color:var(--gold)}
+.console,section{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+figure{background:#151a1d}
+figcaption{padding:9px 13px}
+video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#070809}
+#transport{padding:12px 16px}
+#seek{width:100%;margin:2px 0 10px;display:block}
+#counter{margin-left:auto}
+#cuts{margin-top:10px}#cuts button{font:12px/1.5 ui-monospace,monospace;padding:4px 8px}
+#details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:17px}
+section{padding:16px}
+section p,.item{font-size:14px;margin-top:7px}
+.item{border-top:1px solid var(--line);padding-top:8px}
+#providers .item{font-size:13px}
+#providers .item span{display:block}
+#issues p{color:var(--gold)}
+@media(max-width:940px){#details{grid-template-columns:1fr}#counter{width:100%}}
+@media(max-width:660px){body{padding-inline:12px}nav{width:100%}nav button{flex:1}.heading{margin:14px 0 11px}.pair{grid-template-columns:1fr}figcaption{padding:6px 9px}video{max-height:32vh}#transport{padding:10px}.tools button{padding:6px 8px}.tools{gap:6px}section{padding:13px}}
+</style>
+<body>
+<header>
+<div class="brand row"><svg width="30" height="24" viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3H2v18h10M18 3h10v18H18M15 0v24"/></svg>镜头对照 <small>BLENDER VIDEO LAB</small></div>
+<nav id="films" aria-label="选择影片"></nav></header>
+<main>
+<div class="row between heading"><div><h1 id="title"></h1><div id="summary" class="dim"></div></div><div id="status"></div></div>
+<p id="banner"></p>
+<div class="console">
+<div class="pair">
+<figure><figcaption><span><b>A</b>　原片</span><time id="sourceFrame"></time></figcaption><video id="a" muted playsinline preload="auto" aria-label="基准画面"></video></figure>
+<figure><figcaption><span><b>B</b>　<span id="labelB"></span></span><time id="candidateFrame"></time></figcaption><video id="b" muted playsinline preload="auto" aria-label="候选画面"></video></figure>
+</div>
+<div id="transport">
+<input type="range" min="1" value="1" step="1" id="seek" aria-label="区间内帧号">
+<div class="tools"><button id="play">同步播放</button><button id="prev" aria-label="上一帧">−1 帧</button><button id="next" aria-label="下一帧">+1 帧</button><button id="restart">回到首帧</button><output id="counter"></output></div>
+<div class="row" id="cuts"></div><p id="error" class="warn" role="alert"></p>
+</div></div>
+<div id="details">
+<section><h2>镜头目标</h2><p id="problem"></p><div id="keep"></div><p id="model" class="dim"></p></section>
+<section><h2>画面对齐</h2><div id="measure"></div><div id="issues"></div></section>
+<section><h2>模型与输入限制</h2><div id="providers"></div><div id="negative"></div></section>
+</div>
+</main>
+<footer><span id="version"></span><span>只比较画面 · 双侧静音 · ← → 逐帧核对</span></footer>
+ASSIST_JSON
+<script>
+'use strict';
+const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent);
+const a=$('a'), b=$('b'), seek=$('seek'), players=[a,b];
+const F=n=>'F'+String(n).padStart(3,'0'), sec=n=>n.toFixed(3)+' s';
+const local=path=>typeof path==='string' && (path==='candidate.mp4'||/^(?:\.\.\/){1,4}(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.mp4$/.test(path));
+let film,current,count,rate,timer,playing=false,serial=0;
+function el(p,tag,s,cls){
+ const n=document.createElement(tag);n.textContent=s;if(cls)n.className=cls;p.append(n);return n;
+}
+function stop(){
+ playing=false;cancelAnimationFrame(timer);a.pause();b.pause();$('play').textContent='同步播放';
+}
+function position(n){
+ current=n;seek.value=n;
+ $('sourceFrame').textContent=F(film.first+n-1);
+ $('candidateFrame').textContent=F(n);
+ $('counter').textContent=F(n)+' / '+F(count)+'　'+sec((n-1)/rate);
+}
+function locate(n){
+ stop();n=Math.min(count,Math.max(1,n));
+ position(n);a.currentTime=(film.first+n-2)/rate;b.currentTime=(n-1)/rate;
+}
+function tick(){
+ if(!playing)return;
+ if(!a.seeking && !b.seeking){
+   const t=a.currentTime-(film.first-1)/rate;
+   if(a.ended||t>=count/rate||b.ended){locate(count);return}
+   if(a.readyState<2||b.readyState<2){stop();$('error').textContent='画面未载入，请重新定位后播放。';return}
+   if(Math.abs(b.currentTime-t)>.65/rate)b.currentTime=Math.max(0,t);
+   const n=Math.max(1,Math.min(count,Math.floor(t*rate+.00001)+1));
+   if(n!==current)position(n);
+ }
+ timer=requestAnimationFrame(tick);
+}
+function play(){
+ if(playing){stop();return}
+ if(current===count)locate(1);
+ playing=true;$('play').textContent='暂停';$('error').textContent='';
+ const id=serial;
+ Promise.all(players.map(v=>v.play())).then(()=>{
+   if(id===serial&&playing){cancelAnimationFrame(timer);timer=requestAnimationFrame(tick)}
+ }).catch(e=>{
+   if(id===serial && e.name!=='AbortError'){stop();$('error').textContent='无法播放。请检查素材位置和浏览器解码支持。'}
+ });
+}
+function markers(c){
+ const root=$('cuts');root.replaceChildren();
+ const left=c.source?.cuts||[],right=c.candidate?.cuts||[];
+ const points=[...new Set([...left,...right])].sort((x,y)=>x-y);
+ if(!points.length){el(root,'small','未检出明显切点');return}
+ el(root,'small','疑似切点');
+ for(const i of points){
+   const kind=left.includes(i)?(right.includes(i)?'A+B':'A'):'B';
+   const btn=el(root,'button',kind+' · '+F(i));btn.dataset.frame=i;btn.onclick=()=>locate(i);
+ }
+}
+function review(f){
+ const r=f.report, c=r.comparison||{}, same=c.identical_pixels;
+ $('status').textContent=data.demo?'同片回环演练 · 不可采用':!r.passed?'技术检查未通过 · 不可采用':same?'同画面 · 不可采用':f.negative?.length?'存在阻断项 · 不可采用':'技术检查通过 · 需人工判断';
+ $('banner').textContent=data.demo?'两侧播放同一部旧片，仅演练对齐和反例拦截。候选侧并非模型生成，不能用于替换。':'先核对主体、运动与遮挡，再判断质感。页面只读，采用或退回以本机命令为准。';
+ $('problem').textContent=f.problem||'待明确镜头目标';
+ $('labelB').textContent=data.demo?'同片对照':'候选画面';
+ for(const id of ['keep','measure','issues','providers','negative'])$(id).replaceChildren();
+ for(const item of f.keep||[])el($('keep'),'p','保留 · '+item,'dim');
+ const cost=f.actual_fen==null?'费用未记录':'实际费用 ¥'+(f.actual_fen/100).toFixed(2);
+ $('model').textContent=data.demo?'未调用模型 · 不计生成费用':(f.model||'外部候选')+' · '+cost;
+ for(const [key,label] of [['source','A'],['media','B']]){
+   const m=r[key];
+   if(m?.width)el($('measure'),'p',label+'　'+m.width+' × '+m.height+' · '+m.fps+' fps · '+m.frames+' 帧'+(key==='source'?'（全片）':''),'mono');
+ }
+ if(c.frames){
+   el($('measure'),'p','比对 '+c.frames+' 帧 · '+(same?'解码画面一致':'解码画面有差异'),'mint');
+   if(Number.isFinite(c.mean_luma_delta))el($('measure'),'p','亮度平均差 '+c.mean_luma_delta+'/255 · 峰值 '+c.peak_luma_delta+'/255'+(c.peak_luma_delta?'，位于 '+F(c.peak_frame):''),'dim');
+   for(const [key,label] of [['source','A'],['candidate','B']]){
+     const track=c[key];
+     if(track)el($('measure'),'p',label+'　近黑 '+track.black.length+' 段 · 重复 '+track.duplicates.length+' 段 · 闪变 '+track.flicker.length+' 帧','dim');
+   }
+ }
+ for(const text of [...(r.errors||[]),...(r.warnings||[])])el($('issues'),'p',text);
+ for(const info of f.providers||[]){
+   const box=el($('providers'),'div',undefined,'item');
+   el(box,'strong',info.name+' · '+(info.ok?'输入匹配':'需调整'),info.ok?'mint':'warn');
+   el(box,'span',info.detail,'dim');
+ }
+ if(!f.providers?.length)el($('providers'),'p','没有模型输入检查记录。','dim');
+ if(f.negative?.length){
+   el($('negative'),'strong',data.demo?'反例拦截':'不可采用的原因','item');
+   for(const message of f.negative)el($('negative'),'p',message,'dim');
+ }
+ markers(c);
+}
+function choose(next){
+ stop();serial++;film=next;rate=film.fps;count=film.last-film.first+1;
+ $('title').textContent=film.title;document.title=film.title+' · 镜头对照';
+ $('summary').textContent='原片 '+F(film.first)+'–'+F(film.last)+'　·　'+rate+' fps　·　'+sec(count/rate);
+ [...$('films').children].forEach((n,i)=>n.setAttribute('aria-pressed',data.films[i]===film));
+ $('version').textContent='对照记录 · '+data.name;
+ $('error').textContent='';
+ review(film);
+ const available=film.report.passed&&local(film.source)&&local(film.candidate);
+ seek.max=count;
+ for(const control of [seek,$('play'),$('prev'),$('next'),$('restart')])control.disabled=!available;
+ for(const v of players){
+   v.muted=true;v.removeAttribute('src');
+   if(available)v.src=v===a?film.source:film.candidate;
+   v.load();
+ }
+ if(!available){position(1);$('error').textContent='素材路径或技术规格不匹配，停止联播。';return}
+ locate(1);
+}
+for(const v of players)v.onerror=()=>{stop();$('error').textContent='无法加载媒体，请核对本地文件与浏览器格式支持。'};
+$('play').onclick=play;$('prev').onclick=()=>locate(current-1);$('next').onclick=()=>locate(current+1);
+$('restart').onclick=()=>locate(1);seek.oninput=()=>locate(+seek.value);
+document.addEventListener('keydown',e=>{
+ if(e.target===seek||seek.disabled||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();locate(current+(e.key==='ArrowLeft'?-1:1));
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+for(const item of data.films)el($('films'),'button',item.title).onclick=()=>choose(item);
+choose(data.films[0]);
+</script>
+</body></html>

@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "id": "wheel",
+  "title": "黄铜转轮",
+  "version": 1,
+  "render": {"width": 960, "height": 540, "fps": 24, "samples": 6},
+  "shots": [{"id": "dial", "scene": "wheel", "frames": 48}]
+}

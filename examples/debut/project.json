@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "debut",
+  "title": "初见 · Orrery",
+  "version": 3,
+  "script": "从金色经线移开目光，看到一整套绕行的机械天体。",
+  "render": {
+    "width": 512,
+    "height": 288,
+    "fps": 12,
+    "samples": 3
+  },
+  "shots": [
+    {
+      "id": "sun",
+      "scene": "orrery",
+      "frames": 10,
+      "atelier": "light",
+      "description": "Amber lantern · 推近金色经线和齿轮，落焦到灯球。",
+      "lighting": "dusk",
+      "palette": "brass",
+      "motion": 0,
+      "cinema": {
+        "position": [
+          3.0,
+          -5.1,
+          2.7
+        ],
+        "end": [
+          2.15,
+          -4.18,
+          3.15
+        ],
+        "aim": [
+          0,
+          0,
+          1.8
+        ],
+        "lens_mm": 64,
+        "focus": "Sun",
+        "dof": true,
+        "f_stop": 2.4,
+        "blades": 7
+      }
+    },
+    {
+      "id": "orbit",
+      "scene": "orrery",
+      "frames": 14,
+      "atelier": "light",
+      "description": "Wide orbit · 看清行星、轨道与传动机构的关系。",
+      "camera": "orbit",
+      "lighting": "dusk",
+      "palette": "brass",
+      "motion": 0.46
+    }
+  ]
+}

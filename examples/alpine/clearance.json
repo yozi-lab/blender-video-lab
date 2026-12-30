@@ -1,0 +1,105 @@
+{
+  "frames": [
+    1,
+    264
+  ],
+  "checks": [
+    {
+      "id": "wheel-rail",
+      "kind": "contact",
+      "moving": [
+        "Wheel",
+        "Wheel.001",
+        "Wheel.002",
+        "Wheel.003",
+        "Wheel.004",
+        "Wheel.005",
+        "Wheel.006",
+        "Wheel.007",
+        "Wheel.008",
+        "Wheel.009",
+        "Wheel.010",
+        "Wheel.011",
+        "Wheel.012",
+        "Wheel.013",
+        "Wheel.014",
+        "Wheel.015",
+        "Wheel.016",
+        "Wheel.017",
+        "Wheel.018",
+        "Wheel.019",
+        "Wheel.020",
+        "Wheel.021",
+        "Wheel.022",
+        "Wheel.023"
+      ],
+      "against": [
+        "Railhead | rolled steel",
+        "Railhead | rolled steel.001"
+      ],
+      "tolerance_m": 0.00015
+    },
+    {
+      "id": "tunnel",
+      "kind": "clearance",
+      "moving": [
+        "Crown | continuous roll",
+        "Crown | continuous roll.001",
+        "Crown | continuous roll.002",
+        "Body | rolled skirt",
+        "Body | rolled skirt.001",
+        "Body | rolled skirt.002",
+        "Roof | induction bonnet",
+        "Roof | induction bonnet.001",
+        "Roof | induction bonnet.002",
+        "Roof | induction bonnet.003",
+        "Roof | induction bonnet.004",
+        "Roof | induction bonnet.005",
+        "Roof | induction bonnet.006",
+        "Roof | induction bonnet.007",
+        "Roof | induction bonnet.008"
+      ],
+      "against": [
+        "Lining | continuous arch",
+        "West portal ring",
+        "East portal ring | dressed"
+      ],
+      "minimum_m": 0.1,
+      "surface": true
+    },
+    {
+      "id": "pipes",
+      "kind": "clearance",
+      "moving": [
+        "Crown | continuous roll",
+        "Crown | continuous roll.001",
+        "Crown | continuous roll.002",
+        "Body | rolled skirt",
+        "Body | rolled skirt.001",
+        "Body | rolled skirt.002",
+        "Roof | induction bonnet",
+        "Roof | induction bonnet.001",
+        "Roof | induction bonnet.002",
+        "Roof | induction bonnet.003",
+        "Roof | induction bonnet.004",
+        "Roof | induction bonnet.005",
+        "Roof | induction bonnet.006",
+        "Roof | induction bonnet.007",
+        "Roof | induction bonnet.008"
+      ],
+      "against": [
+        "Water pipe",
+        "Water pipe.001",
+        "Water pipe.002",
+        "Water pipe.003",
+        "Water pipe.004",
+        "Water pipe.005",
+        "Water pipe.006",
+        "Water pipe.007",
+        "Water pipe.008",
+        "Water pipe.009"
+      ],
+      "minimum_m": 0.1
+    }
+  ]
+}
