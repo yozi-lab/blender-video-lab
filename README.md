@@ -4,8 +4,8 @@
 <p align="center"><strong>从一页分镜，到一部可以逐帧修改的短片。</strong></p>
 
 <p align="center">
-  <a href="https://github.com/zyz1994-9900/blender-video-lab-community/releases/download/v0.1.0/Blender-Video-Lab.zip"><b>下载体验包</b></a>　·　
-  <a href="https://github.com/zyz1994-9900/blender-video-lab-community/releases/download/v0.1.0/Orrery.mp4">看 720p 样片</a>　·　
+  <a href="https://github.com/zyz1994-9900/blender-video-lab/releases/download/v0.1.0/Blender-Video-Lab.zip"><b>下载体验包</b></a>　·　
+  <a href="https://github.com/zyz1994-9900/blender-video-lab/releases/download/v0.1.0/Orrery.mp4">看 720p 样片</a>　·　
   <a href="docs/README.md">制作手册</a>　·　
   <a href="docs/RD.md">技术设计</a>　·　
   <a href="LICENSE">GPL-3.0-or-later</a>　·　

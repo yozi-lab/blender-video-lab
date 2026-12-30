@@ -2,8 +2,8 @@
 <h1 align="center">Blender Video Lab</h1>
 <p align="center"><strong>Write a shot list. Render a film. Keep every frame editable.</strong></p>
 <p align="center">
-  <a href="https://github.com/zyz1994-9900/blender-video-lab-community/releases/download/v0.1.0/Blender-Video-Lab.zip"><b>Download the starter kit</b></a>　·　
-  <a href="https://github.com/zyz1994-9900/blender-video-lab-community/releases/download/v0.1.0/Orrery.mp4">Watch the 720p short</a>　·　
+  <a href="https://github.com/zyz1994-9900/blender-video-lab/releases/download/v0.1.0/Blender-Video-Lab.zip"><b>Download the starter kit</b></a>　·　
+  <a href="https://github.com/zyz1994-9900/blender-video-lab/releases/download/v0.1.0/Orrery.mp4">Watch the 720p short</a>　·　
   <a href="docs/README.md">Field guide (中文)</a>　·　
   <a href="docs/RD.md">Design notes (中文)</a>　·　
   <a href="LICENSE">GPL-3.0-or-later</a>　·　
